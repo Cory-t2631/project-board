@@ -1,0 +1,396 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-15T09:00:00+08:00",
+  "meta": {
+    "title": "示例 · 90 天计划",
+    "startDate": "2026-12-15",
+    "endDate": "2027-03-14",
+    "horizonDays": 7,
+    "dailyAvailableMinutes": 120,
+    "seq": {
+      "A": 3,
+      "B": 2,
+      "J": 1,
+      "R": 1,
+      "G": 1
+    },
+    "finalReviewPrompt": "第 90 天写完后回答一个问题：这 90 天验证了什么、否证了什么，下一个 30 天要不要调整方向。"
+  },
+  "tracks": [
+    {
+      "id": "A",
+      "name": "用户研究",
+      "subtitle": "搞清楚用户在为什么买单",
+      "color": "#548235",
+      "status": "active",
+      "archivedAt": null,
+      "archiveReason": ""
+    },
+    {
+      "id": "B",
+      "name": "作品集",
+      "subtitle": "能直接拿给陌生人看的东西",
+      "color": "#2E6FB5",
+      "status": "active",
+      "archivedAt": null,
+      "archiveReason": ""
+    }
+  ],
+  "goals": [
+    {
+      "id": "G-001",
+      "trackId": "A",
+      "title": "完成一份竞品分析",
+      "description": "挑 10 个直接竞品，输出参数对比表和一页结论。",
+      "status": "active",
+      "targetDate": "2027-01-10",
+      "archiveReason": ""
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A-0001",
+      "trackId": "A",
+      "goalId": "G-001",
+      "title": "列出 10 个竞品并填完基础参数表",
+      "stage": "A1 调研",
+      "week": "W1",
+      "dueDate": "2026-12-16",
+      "deliverable": "竞品参数表",
+      "acceptance": "10 个竞品每行都有价格、定位、核心卖点三列",
+      "steps": [
+        "从社区和电商榜单各找 5 个",
+        "统一参数口径",
+        "补齐空缺项"
+      ],
+      "estMinutes": 60,
+      "priority": "P0",
+      "status": "doing",
+      "order": 10,
+      "doneAt": null,
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "列出 10 个竞品并填完基础参数表"
+        }
+      ]
+    },
+    {
+      "id": "A-0002",
+      "trackId": "A",
+      "goalId": "G-001",
+      "title": "写一页竞品分析结论",
+      "stage": "A1 调研",
+      "week": "W1",
+      "dueDate": "2026-12-18",
+      "deliverable": "一页结论",
+      "acceptance": "能用三句话说明市场空位在哪",
+      "steps": [
+        "按参数分组",
+        "找出差异化空位",
+        "写成三句话结论"
+      ],
+      "estMinutes": 60,
+      "priority": "P1",
+      "status": "todo",
+      "order": 20,
+      "doneAt": null,
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "写一页竞品分析结论"
+        }
+      ]
+    },
+    {
+      "id": "A-0003",
+      "trackId": "A",
+      "goalId": null,
+      "title": "整理一份过长的历史资料",
+      "stage": "A1 调研",
+      "week": "",
+      "dueDate": "2026-12-17",
+      "deliverable": "资料汇总",
+      "acceptance": "",
+      "steps": [],
+      "estMinutes": 90,
+      "priority": "P2",
+      "status": "dropped",
+      "order": 30,
+      "doneAt": null,
+      "dropReason": "和当前结论无关，先放下",
+      "note": "【放弃原因】和当前结论无关，先放下",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "整理一份过长的历史资料"
+        }
+      ]
+    },
+    {
+      "id": "B-0001",
+      "trackId": "B",
+      "goalId": null,
+      "title": "搭出作品集首页骨架",
+      "stage": "B1 结构",
+      "week": "W1",
+      "dueDate": "2026-12-17",
+      "deliverable": "首页线框",
+      "acceptance": "三个区块的位置和文案都定下来",
+      "steps": [
+        "列出三个核心项目",
+        "画一版线框",
+        "定下首屏一句话"
+      ],
+      "estMinutes": 60,
+      "priority": "P1",
+      "status": "doing",
+      "order": 10,
+      "doneAt": null,
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "搭出作品集首页骨架"
+        }
+      ]
+    },
+    {
+      "id": "B-0002",
+      "trackId": "B",
+      "goalId": null,
+      "title": "选好三张项目配图",
+      "stage": "B1 结构",
+      "week": "W1",
+      "dueDate": "2026-12-15",
+      "deliverable": "三张配图",
+      "acceptance": "三张图都裁成统一比例",
+      "steps": [
+        "从旧项目里挑图",
+        "统一裁切比例"
+      ],
+      "estMinutes": 30,
+      "priority": "P2",
+      "status": "done",
+      "order": 20,
+      "doneAt": "2026-12-15",
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "选好三张项目配图"
+        }
+      ]
+    }
+  ],
+  "sprints": [
+    {
+      "id": "S01",
+      "name": "Sprint 01",
+      "start": "2026-12-15",
+      "end": "2026-12-29",
+      "focus": ""
+    },
+    {
+      "id": "S02",
+      "name": "Sprint 02",
+      "start": "2026-12-30",
+      "end": "2027-01-13",
+      "focus": ""
+    },
+    {
+      "id": "S03",
+      "name": "Sprint 03",
+      "start": "2027-01-14",
+      "end": "2027-01-28",
+      "focus": ""
+    },
+    {
+      "id": "S04",
+      "name": "Sprint 04",
+      "start": "2027-01-29",
+      "end": "2027-02-12",
+      "focus": ""
+    },
+    {
+      "id": "S05",
+      "name": "Sprint 05",
+      "start": "2027-02-13",
+      "end": "2027-02-27",
+      "focus": ""
+    },
+    {
+      "id": "S06",
+      "name": "Sprint 06",
+      "start": "2027-02-28",
+      "end": "2027-03-14",
+      "focus": ""
+    }
+  ],
+  "reviews": [
+    {
+      "week": "W1",
+      "start": "2026-12-15",
+      "end": "2026-12-21",
+      "done": "1. 选好三张项目配图",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W2",
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W3",
+      "start": "2026-12-29",
+      "end": "2027-01-04",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W4",
+      "start": "2027-01-05",
+      "end": "2027-01-11",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W5",
+      "start": "2027-01-12",
+      "end": "2027-01-18",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W6",
+      "start": "2027-01-19",
+      "end": "2027-01-25",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W7",
+      "start": "2027-01-26",
+      "end": "2027-02-01",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W8",
+      "start": "2027-02-02",
+      "end": "2027-02-08",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W9",
+      "start": "2027-02-09",
+      "end": "2027-02-15",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W10",
+      "start": "2027-02-16",
+      "end": "2027-02-22",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W11",
+      "start": "2027-02-23",
+      "end": "2027-03-01",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W12",
+      "start": "2027-03-02",
+      "end": "2027-03-08",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    },
+    {
+      "week": "W13",
+      "start": "2027-03-09",
+      "end": "2027-03-14",
+      "done": "",
+      "learned": "",
+      "blocked": "",
+      "next": ""
+    }
+  ],
+  "pipeline": [
+    {
+      "id": "J-0001",
+      "company": "示例公司",
+      "role": "产品实习生",
+      "category": "B",
+      "jd": "https://example.com/job/1",
+      "product": "示例产品线",
+      "requirement": "",
+      "match": "",
+      "gap": "",
+      "contact": "",
+      "submittedAt": null,
+      "feedback": "",
+      "next": "",
+      "status": "待投"
+    }
+  ],
+  "research": [
+    {
+      "id": "R-0001",
+      "category": "竞品",
+      "name": "示例竞品 A",
+      "finding": "用户主要用它来替代纸质记录",
+      "solution": "硬件 + 手机端同步",
+      "friction": "同步经常失败",
+      "business": "靠耗材复购",
+      "judgment": "值得细看它的耗材设计",
+      "date": "2026-12-15"
+    }
+  ]
+}
