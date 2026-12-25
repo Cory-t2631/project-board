@@ -9,10 +9,10 @@
     "dailyAvailableMinutes": 120,
     "seq": {
       "A": 3,
-      "B": 2,
+      "B": 10,
       "J": 1,
       "R": 1,
-      "G": 1
+      "G": 2
     },
     "finalReviewPrompt": "第 90 天写完后回答一个问题：这 90 天验证了什么、否证了什么，下一个 30 天要不要调整方向。"
   },
@@ -44,6 +44,15 @@
       "description": "挑 10 个直接竞品，输出参数对比表和一页结论。",
       "status": "active",
       "targetDate": "2027-01-10",
+      "archiveReason": ""
+    },
+    {
+      "id": "G-002",
+      "trackId": "B",
+      "title": "搭出作品集 V1",
+      "description": "把已有项目整理成一页可对外投递的作品集，先上线再迭代。",
+      "status": "active",
+      "targetDate": "2026-12-31",
       "archiveReason": ""
     }
   ],
@@ -195,6 +204,254 @@
           "field": "created",
           "from": null,
           "to": "选好三张项目配图"
+        }
+      ]
+    },
+    {
+      "id": "B-0003",
+      "trackId": "B",
+      "goalId": "G-002",
+      "title": "定下作品集首页的三个板块",
+      "stage": "B1 结构",
+      "week": "W1",
+      "dueDate": "2026-12-15",
+      "deliverable": "首页三板块线框图",
+      "acceptance": "首屏、项目列表、联系方式三块都有明确位置",
+      "steps": [
+        "列出必须放上首页的内容",
+        "排优先级并合并同类项",
+        "画出三块布局草图"
+      ],
+      "estMinutes": 45,
+      "priority": "P0",
+      "status": "done",
+      "order": 30,
+      "doneAt": "2026-12-15T18:00:00+08:00",
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "定下作品集首页的三个板块"
+        }
+      ]
+    },
+    {
+      "id": "B-0004",
+      "trackId": "B",
+      "goalId": "G-002",
+      "title": "搭出首屏标题与一句话定位",
+      "stage": "B1 结构",
+      "week": "W1",
+      "dueDate": "2026-12-18",
+      "deliverable": "首屏文案 V1",
+      "acceptance": "标题和一句话定位能说清「我是谁、我做什么」",
+      "steps": [
+        "写下三个标题版本",
+        "挑出最不绕的一个",
+        "补一句面向谁、解决什么"
+      ],
+      "estMinutes": 60,
+      "priority": "P0",
+      "status": "doing",
+      "order": 40,
+      "doneAt": null,
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "搭出首屏标题与一句话定位"
+        }
+      ]
+    },
+    {
+      "id": "B-0005",
+      "trackId": "B",
+      "goalId": "G-002",
+      "title": "为两个项目各写一句成果描述",
+      "stage": "B1 结构",
+      "week": "W1",
+      "dueDate": "2026-12-19",
+      "deliverable": "项目成果句 ×2",
+      "acceptance": "每句都包含动作、方法和可验证结果",
+      "steps": [
+        "翻出项目原始记录",
+        "各写一句 30 字以内的成果",
+        "删掉形容词只留事实"
+      ],
+      "estMinutes": 45,
+      "priority": "P1",
+      "status": "todo",
+      "order": 50,
+      "doneAt": null,
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "为两个项目各写一句成果描述"
+        }
+      ]
+    },
+    {
+      "id": "B-0006",
+      "trackId": "B",
+      "goalId": "G-002",
+      "title": "准备项目封面图与截图素材",
+      "stage": "B1 结构",
+      "week": "W2",
+      "dueDate": "2026-12-20",
+      "deliverable": "两张封面图",
+      "acceptance": "每个项目一张清晰封面 + 至少两张过程截图",
+      "steps": [
+        "从旧文件里筛选可用截图",
+        "统一裁切成 16:9",
+        "导出压缩后的图片"
+      ],
+      "estMinutes": 60,
+      "priority": "P1",
+      "status": "blocked",
+      "order": 60,
+      "doneAt": null,
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "准备项目封面图与截图素材"
+        }
+      ]
+    },
+    {
+      "id": "B-0007",
+      "trackId": "B",
+      "goalId": "G-002",
+      "title": "整理案例一：问题、动作与结果",
+      "stage": "B2 内容",
+      "week": "W2",
+      "dueDate": "2026-12-22",
+      "deliverable": "案例一初稿",
+      "acceptance": "能按「问题 → 动作 → 结果」讲完一个完整案例",
+      "steps": [
+        "补全背景与约束",
+        "列出自己做的三个关键动作",
+        "用数据或结果收尾"
+      ],
+      "estMinutes": 60,
+      "priority": "P0",
+      "status": "doing",
+      "order": 70,
+      "doneAt": null,
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "整理案例一：问题、动作与结果"
+        }
+      ]
+    },
+    {
+      "id": "B-0008",
+      "trackId": "B",
+      "goalId": "G-002",
+      "title": "整理案例二：问题、动作与结果",
+      "stage": "B2 内容",
+      "week": "W2",
+      "dueDate": "2026-12-24",
+      "deliverable": "案例二初稿",
+      "acceptance": "结构与案例一一致，篇幅不超过一屏",
+      "steps": [
+        "复用案例一的结构",
+        "补充关键取舍",
+        "删掉与结果无关的细节"
+      ],
+      "estMinutes": 60,
+      "priority": "P1",
+      "status": "todo",
+      "order": 80,
+      "doneAt": null,
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "整理案例二：问题、动作与结果"
+        }
+      ]
+    },
+    {
+      "id": "B-0009",
+      "trackId": "B",
+      "goalId": "G-002",
+      "title": "绑定域名并发布到线上",
+      "stage": "B3 发布",
+      "week": "W2",
+      "dueDate": "2026-12-27",
+      "deliverable": "可访问的作品集链接",
+      "acceptance": "手机和电脑都能打开，链接可直接发给别人",
+      "steps": [
+        "选一个静态托管平台",
+        "部署当前版本",
+        "在手机上检查排版"
+      ],
+      "estMinutes": 45,
+      "priority": "P1",
+      "status": "todo",
+      "order": 90,
+      "doneAt": null,
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "绑定域名并发布到线上"
+        }
+      ]
+    },
+    {
+      "id": "B-0010",
+      "trackId": "B",
+      "goalId": "G-002",
+      "title": "把作品集链接写进简历与主页",
+      "stage": "B3 发布",
+      "week": "W2",
+      "dueDate": "2026-12-29",
+      "deliverable": "简历与主页更新",
+      "acceptance": "简历顶部和个人主页都能点进作品集",
+      "steps": [
+        "更新简历抬头链接",
+        "同步到个人主页",
+        "自己点一遍确认无跳转错误"
+      ],
+      "estMinutes": 30,
+      "priority": "P2",
+      "status": "todo",
+      "order": 100,
+      "doneAt": null,
+      "dropReason": "",
+      "note": "",
+      "history": [
+        {
+          "at": "2026-12-15T09:00:00+08:00",
+          "field": "created",
+          "from": null,
+          "to": "把作品集链接写进简历与主页"
         }
       ]
     }

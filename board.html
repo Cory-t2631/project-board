@@ -25,19 +25,20 @@ body{
 button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 
-/* ---------- 侧栏 ---------- */
+/* ---------- 侧栏（单栏：顶部入口固定 + 中部目标树独立滚动 + 底部工具坞） ---------- */
 aside{
-  width:212px; flex:0 0 212px; height:100vh; background:var(--card);
+  width:256px; flex:0 0 256px; height:100vh; background:var(--card);
   border-right:1px solid var(--line);
   display:flex; flex-direction:column; padding:16px 0 12px;
-  overflow-y:auto; overflow-x:hidden;
+  overflow:hidden;
 }
+aside > .brand, aside > .nav-ai-wrap, aside > .focus-card, aside > .nav-group, aside > .dock{flex:0 0 auto}
 .brand{
   padding:0 14px 12px; border-bottom:1px solid var(--line-soft); margin-bottom:10px;
   display:flex; align-items:flex-start; gap:8px;
 }
 .brand-main{flex:1; min-width:0}
-.brand-t{font-size:14.5px; font-weight:600; letter-spacing:.2px; white-space:nowrap}
+.brand-t{font-size:14.5px; font-weight:600; letter-spacing:.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
 .brand-s{font-size:10.5px; color:var(--faint); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .conn{
   font-size:10px; color:var(--faint); display:flex; align-items:center; gap:4px;
@@ -67,10 +68,6 @@ aside{
 .focus-card .fc-n.none{background:#C6D2CA; color:#F7F9F7}
 
 .nav-group{margin-bottom:12px}
-.nav-group-lb{
-  font-size:10px; color:var(--faint); letter-spacing:1px;
-  padding:0 18px 4px;
-}
 nav{display:flex; flex-direction:column; gap:1px; padding:0 10px}
 .nav-item{
   display:flex; align-items:center; justify-content:space-between;
@@ -84,20 +81,20 @@ nav{display:flex; flex-direction:column; gap:1px; padding:0 10px}
 
 /* 底部固定工具坞 */
 .dock{
-  margin-top:auto; flex:0 0 auto; display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px;
-  padding:10px 12px 0; border-top:1px solid var(--line-soft);
+  margin-top:auto; flex:0 0 auto; display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px;
+  padding:8px 10px 0;
 }
 .dock button{
-  padding:6px 4px; border:1px solid var(--line); border-radius:7px;
-  font-size:11.5px; color:var(--muted); background:var(--card); white-space:nowrap;
-  transition:border-color .12s,color .12s;
+  padding:7px 4px; border:none; border-radius:7px;
+  font-size:12px; color:var(--muted); background:transparent; white-space:nowrap;
+  transition:background .12s,color .12s;
 }
-.dock button:hover{border-color:var(--accent); color:var(--accent)}
+.dock button:hover{background:var(--bg); color:var(--accent)}
 
 /* ---------- 主区 ---------- */
 main{flex:1; overflow-y:auto; padding:26px 30px 60px}
 .wrap{max-width:1080px}
-.wrap.wide{max-width:1560px}
+.wrap.wide{max-width:1220px}
 .head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:20px; gap:16px}
 .head h1{font-size:20px; font-weight:600; letter-spacing:-.2px}
 .head .sub{font-size:12.5px; color:var(--faint); margin-top:3px}
@@ -162,64 +159,150 @@ main{flex:1; overflow-y:auto; padding:26px 30px 60px}
 .st-blocked{background:var(--amber-soft); color:var(--amber)}
 .st-dropped{background:#F0F0EC; color:var(--faint); text-decoration:line-through}
 
-/* ---------- 五线看板 ---------- */
-.lines{display:flex; gap:10px; align-items:flex-start}
-.line-col{
-  flex:1 1 0; min-width:0; background:#EFEFE9; border-radius:var(--radius);
-  padding:10px; min-height:200px; transition:flex-basis .16s, padding .16s;
+/* ---------- 目标看板：左侧目标树（方向 → 目标） ---------- */
+.tree-sec{
+  flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
+  margin-top:2px; padding-top:8px; border-top:1px solid var(--line-soft);
 }
-.line-h{display:flex; align-items:center; gap:7px; padding:0 2px 9px; margin-bottom:8px; border-bottom:1px solid #E2E2DA}
-.line-h .nm{font-size:12.5px; font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.line-h .ct{font-size:11px; color:var(--faint); font-variant-numeric:tabular-nums}
-.line-h .fold{
+.tree-head{
+  flex:0 0 auto; display:flex; align-items:center; justify-content:space-between;
+  padding:0 12px 5px 18px;
+}
+.tree-lb{font-size:10px; color:var(--faint); letter-spacing:1px}
+.tree-tools{display:flex; gap:2px}
+.tree-btn{
+  width:22px; height:22px; border-radius:5px; color:var(--muted);
+  display:flex; align-items:center; justify-content:center; border:1px solid transparent;
+}
+.tree-btn:hover{background:var(--bg); color:var(--accent); border-color:var(--line)}
+.tree{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; padding:1px 8px 3px}
+.tree::-webkit-scrollbar{width:6px}
+.tree::-webkit-scrollbar-thumb{background:#DEDED6; border-radius:3px}
+.tr-block{margin-bottom:1px}
+.tr-row{
+  display:flex; align-items:center; gap:5px; padding:6px 5px 6px 4px; border-radius:7px;
+  cursor:pointer; color:var(--muted); user-select:none;
+}
+.tr-row:hover{background:var(--bg); color:var(--text)}
+.tr-row:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+.tr-row.archived{opacity:.62}
+.tr-caret{
+  width:14px; height:14px; flex:0 0 14px; display:flex; align-items:center; justify-content:center;
+  color:var(--faint); transition:transform .14s;
+}
+.tr-block.open > .tr-row .tr-caret{transform:rotate(90deg)}
+.tr-name{
+  flex:1; min-width:0; font-size:12.5px; font-weight:600; color:var(--text);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.tr-row.archived .tr-name{color:var(--muted)}
+.tr-prog{font-size:10.5px; color:var(--faint); font-variant-numeric:tabular-nums; flex:0 0 auto}
+.tr-arch{
   width:18px; height:18px; flex:0 0 18px; border-radius:4px; color:var(--faint);
-  display:flex; align-items:center; justify-content:center;
+  display:flex; align-items:center; justify-content:center; font-size:11px;
+  opacity:0; pointer-events:none; transition:opacity .12s, background .12s, color .12s;
 }
-.line-h .fold:hover{background:#E2E2DA; color:var(--text)}
-.line-h .fold svg{transition:transform .16s}
-.line-h .track-act{
-  width:20px; height:18px; flex:0 0 20px; border-radius:4px; color:var(--faint);
-  display:flex; align-items:center; justify-content:center; font-size:12px;
+.tr-row:hover .tr-arch, .tr-row:focus-within .tr-arch{opacity:1; pointer-events:auto}
+.tr-arch:hover, .tr-arch:focus-visible{background:var(--red-soft); color:var(--red); outline:none}
+.tr-row:hover .tr-prog{color:var(--faint)}
+.tr-kids{display:none; padding:1px 0 4px 12px}
+.tr-block.open > .tr-kids{display:block}
+.gl-row{
+  position:relative; display:flex; align-items:center; gap:6px; width:100%; text-align:left;
+  padding:5px 7px 5px 8px; border-radius:6px; font-size:12.5px; color:var(--muted); line-height:1.35;
+  transition:background .1s, color .1s;
 }
-.line-h .track-act:hover{background:#E2E2DA; color:var(--red)}
-.line-col.collapsed{flex:0 0 48px; padding:10px 5px}
-.line-col.collapsed .cards{display:none}
-.line-col.collapsed .line-h{flex-direction:column; gap:7px; padding:0 0 0; margin-bottom:0; border-bottom:none}
-.line-col.collapsed .line-h .nm{
-  writing-mode:vertical-rl; text-orientation:upright; font-size:11px;
-  flex:0 0 auto; white-space:nowrap; max-height:none;
+.gl-row:hover{background:var(--bg); color:var(--text)}
+.gl-row.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.gl-row.on::before{
+  content:""; position:absolute; left:0; top:5px; bottom:5px; width:2.5px;
+  border-radius:2px; background:var(--tc, var(--accent));
 }
-.line-col.collapsed .line-h .ct{font-size:10px}
-.line-col.collapsed .line-h .fold svg{transform:rotate(180deg)}
-.line-col.collapsed .line-h .track-act{display:none}
-.line-col.archived{background:#F3F3EE; border:1px dashed var(--line); opacity:.78}
-.line-col.archived .card{cursor:pointer}
-.track-arch-note{font-size:11px; color:var(--muted); background:var(--card); border:1px solid var(--line-soft); border-radius:6px; padding:6px 8px; margin-bottom:8px; line-height:1.5}
-.cards{display:flex; flex-direction:column; gap:6px; min-height:40px}
-.card{
-  background:var(--card); border:1px solid var(--line); border-radius:7px; padding:8px 10px;
-  cursor:grab; transition:border-color .12s, opacity .12s;
+.gl-row.archived{color:var(--faint)}
+.gl-row.loose{color:var(--muted)}
+.loose-block{margin-top:6px; padding-top:6px; border-top:1px dashed var(--line-soft)}
+.gl-row.loose{padding-left:20px}
+.gl-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.gl-prog{font-size:10.5px; color:var(--faint); font-variant-numeric:tabular-nums; flex:0 0 auto; font-weight:400}
+.gl-row.on .gl-prog{color:var(--accent)}
+.gl-tag{font-size:9.5px; padding:0 4px; border-radius:3px; background:var(--bg); color:var(--faint); font-weight:400; flex:0 0 auto}
+.tr-empty{font-size:10.5px; color:var(--faint); padding:3px 8px 5px; line-height:1.45}
+.tree-foot{flex:0 0 auto; padding:6px 8px 0; margin-top:2px; border-top:1px dashed var(--line-soft)}
+.tree-arch-toggle{font-size:11px; color:var(--faint); padding:3px 7px; border-radius:6px}
+.tree-arch-toggle:hover{color:var(--accent); background:var(--bg)}
+
+/* ---------- 目标看板：右侧目标任务工作台 ---------- */
+.gb-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:14px}
+.gb-head-l{flex:1; min-width:0}
+.gb-crumb{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted); margin-bottom:3px}
+.gb-title{font-size:21px; font-weight:600; letter-spacing:-.2px; line-height:1.35; overflow-wrap:anywhere}
+.gb-desc{
+  font-size:12.5px; color:var(--muted); line-height:1.65; margin-top:5px; max-width:82ch;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
 }
-.card:hover{border-color:#CFCFC6}
-.card.dragging{opacity:.35}
-.card .c-title{font-size:12.5px; line-height:1.4; margin-bottom:4px}
-.card .c-foot{display:flex; align-items:center; gap:6px}
-.c-st{
-  width:15px; height:15px; border-radius:50%; border:1.5px solid var(--line);
-  flex:0 0 15px; display:flex; align-items:center; justify-content:center;
-  font-size:9px; color:transparent; cursor:pointer; transition:all .12s;
+.gb-prog{display:flex; align-items:center; gap:10px; margin-top:9px; flex-wrap:wrap}
+.gb-bar{width:min(300px, 40vw); height:5px; border-radius:3px; background:var(--line-soft); overflow:hidden}
+.gb-fill{height:100%; border-radius:3px; transition:width .25s}
+.gb-cnt{font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+.gb-cnt b{color:var(--text); font-weight:600}
+.gb-meta{font-size:11.5px; color:var(--faint)}
+.gb-actions{display:flex; align-items:center; justify-content:flex-end; gap:7px; flex-wrap:wrap; flex-shrink:0}
+.btn.danger{color:var(--red)}
+.btn.danger:hover{border-color:var(--red); color:var(--red)}
+
+.gb-toolbar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+.gb-filters{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.fchip{
+  display:inline-flex; align-items:center; gap:5px; padding:4px 11px; border-radius:14px;
+  font-size:12px; border:1px solid var(--line); background:var(--card); color:var(--muted);
+  transition:border-color .12s, color .12s, background .12s;
 }
-.c-st:hover{border-color:var(--accent)}
-.c-st.doing{background:var(--blue); border-color:var(--blue); color:#fff}
-.c-st.done{background:var(--green); border-color:var(--green); color:#fff}
-.c-st.dropped{background:#C8C8BE; border-color:#B8B8AE; color:#fff}
-.card .c-stage{flex:1; font-size:10.5px; color:var(--faint); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.card .c-date{font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; flex:0 0 auto}
-.card .c-date.over{color:var(--red)}
-.card.is-done,.card.is-dropped{opacity:.45}
-.card.is-done .c-title,.card.is-dropped .c-title{text-decoration:line-through; text-decoration-color:var(--faint)}
-.card.drop-target{border-top:2px solid var(--accent)}
-.col-empty{font-size:11px; color:var(--faint); text-align:center; padding:14px 0}
+.fchip:hover{border-color:var(--accent); color:var(--accent)}
+.fchip.on{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500}
+.fchip .fc-n{font-size:10.5px; opacity:.75; font-variant-numeric:tabular-nums}
+.gb-views{display:flex; gap:2px; background:var(--line-soft); border-radius:8px; padding:2px; flex:0 0 auto}
+.vbtn{padding:4px 11px; border-radius:6px; font-size:12px; color:var(--muted); white-space:nowrap}
+.vbtn:hover{color:var(--text)}
+.vbtn.on{background:var(--card); color:var(--text); font-weight:500; box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+.tgrid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; align-items:start}
+.tcard{
+  display:flex; align-items:flex-start; gap:8px; min-width:0;
+  background:var(--card); border:1px solid var(--line); border-radius:8px; padding:7px 10px;
+  cursor:pointer; transition:border-color .12s, box-shadow .12s;
+}
+.tcard:hover{border-color:#CFCFC6; box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.tcard.is-done,.tcard.is-dropped{opacity:.62}
+.tcard.is-done .tcard-title,.tcard.is-dropped .tcard-title{text-decoration:line-through; text-decoration-color:var(--faint); color:var(--muted)}
+.tcard-main{flex:1; min-width:0}
+.tcard-title{
+  font-size:13px; font-weight:500; line-height:1.45; color:var(--text); overflow-wrap:anywhere;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.tcard-sub{display:flex; align-items:center; gap:5px; margin-top:2px; font-size:11px; color:var(--faint); min-width:0; white-space:nowrap}
+.tcard-sub .dot{width:6px; height:6px; flex:0 0 6px}
+.tcard-stage{min-width:0; overflow:hidden; text-overflow:ellipsis}
+.tcard-side{display:flex; flex-direction:column; align-items:flex-end; gap:5px; flex:0 0 auto}
+.tc-date{
+  font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums;
+  padding:1px 6px; border-radius:5px; background:var(--bg); white-space:nowrap;
+}
+.tc-date.over{background:var(--red-soft); color:var(--red); font-weight:600}
+.tc-date.today{background:var(--amber-soft); color:var(--amber); font-weight:600}
+.tc-date.none{background:transparent; color:var(--faint); padding:1px 0}
+.tc-st{cursor:pointer; border:1px solid transparent; transition:border-color .12s, filter .12s}
+.tc-st:hover{border-color:currentColor; filter:brightness(.98)}
+.sgroup{margin-bottom:14px}
+.sgroup-h{
+  display:flex; align-items:center; gap:6px; padding:0 2px 5px; margin-bottom:6px;
+  border-bottom:1px solid var(--line-soft); font-size:11.5px; font-weight:600; color:var(--muted);
+}
+.sgroup-h .cnt{font-size:10.5px; color:var(--faint); font-weight:400; font-variant-numeric:tabular-nums}
+.canvas-empty{
+  background:var(--card); border:1px dashed var(--line); border-radius:var(--radius);
+  padding:30px 20px; text-align:center; color:var(--faint); font-size:12.5px; line-height:1.7;
+}
+.canvas-empty .e-t{color:var(--muted); font-size:13.5px; margin-bottom:4px}
 
 /* ---------- 表格 / 总览 ---------- */
 .sec{margin-bottom:28px}
@@ -347,10 +430,11 @@ textarea.autogrow{resize:none; overflow-y:hidden; min-height:52px; max-height:16
 .nav-ai-wrap{padding:0 10px 10px; margin-bottom:2px}
 .btn-ai{
   width:100%; padding:8px 10px; border-radius:8px; font-size:13px; font-weight:500;
-  background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; gap:6px;
-  transition:background .12s;
+  background:var(--card); color:var(--accent); border:1px solid #D3DED6;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  transition:background .12s, border-color .12s, box-shadow .12s;
 }
-.btn-ai:hover{background:#33503f}
+.btn-ai:hover{background:var(--accent-soft); border-color:var(--accent); box-shadow:0 1px 3px rgba(62,97,82,.10)}
 
 /* 分段 Tab（每周复盘 / 90天总览） */
 .seg-tabs{display:flex; gap:4px; margin-bottom:18px; border-bottom:1px solid var(--line); padding-bottom:0}
@@ -444,6 +528,12 @@ textarea.autogrow{resize:none; overflow-y:hidden; min-height:52px; max-height:16
   border:1px solid var(--line); border-radius:8px; margin-bottom:6px; background:var(--card); font-size:12.5px;
 }
 .diff-item.warn{border-color:#F0D5D1; background:var(--red-soft)}
+.fix-box{border:1px solid #EAB9B4; background:var(--red-soft); border-radius:9px; padding:10px 12px; margin-bottom:12px; font-size:12.5px; line-height:1.65}
+.fix-box-h{font-weight:600; color:var(--red); margin-bottom:4px}
+.fix-item{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:7px 0; border-top:1px dashed rgba(180,60,60,.28)}
+.fix-box-h + .fix-item{border-top:none}
+.fix-actions{display:flex; gap:6px; flex-wrap:wrap}
+.fix-actions .btn{padding:4px 10px; font-size:12px}
 .diff-day{margin-bottom:10px}
 .diff-day-h{font-size:11.5px; color:var(--muted); margin-bottom:5px; display:flex; justify-content:space-between}
 .diff-task-meta{font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.5}
@@ -517,38 +607,38 @@ textarea.autogrow{resize:none; overflow-y:hidden; min-height:52px; max-height:16
 @media (max-width:960px){
   body{flex-direction:column}
   aside{
-    width:100%; flex:0 0 auto; height:auto; flex-direction:row; align-items:center;
-    padding:8px 12px; border-right:none; border-bottom:1px solid var(--line);
-    overflow-x:auto; overflow-y:hidden; gap:8px;
+    width:100%; flex:0 0 auto; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center;
+    padding:8px 12px; border-right:none; border-bottom:1px solid var(--line); gap:8px;
   }
-  .brand{padding:0 12px 0 0; border-bottom:none; margin-bottom:0; border-right:1px solid var(--line-soft); flex:0 0 auto; align-items:center}
+  .brand{padding:0 12px 0 0; border-bottom:none; margin-bottom:0; border-right:1px solid var(--line-soft); align-items:center}
   .brand-s{display:none}
   .brand .conn{max-width:none}
-  .focus-card{margin:0; padding:7px 10px; flex:0 0 auto}
+  .focus-card{margin:0; padding:7px 10px}
   .focus-card .fc-s{display:none}
-  .nav-group{margin-bottom:0; flex:0 0 auto}
-  .nav-group-lb{display:none}
+  .nav-group{margin-bottom:0}
   nav{flex-direction:row; padding:0; gap:2px}
   .nav-item{white-space:nowrap; padding:6px 10px}
   .nav-n{display:none}
-  .nav-ai-wrap{padding:0; margin-bottom:0; flex:0 0 auto; border-bottom:none}
+  .nav-ai-wrap{padding:0; margin-bottom:0; border-bottom:none}
   .btn-ai{padding:6px 10px; font-size:12.5px; white-space:nowrap}
+  .tree-sec{flex:1 0 100%; max-height:30vh; margin-top:0; padding-top:6px}
+  .tree-head{padding:0 2px 4px 10px}
   .dock{
-    margin-top:0; padding:0; border-top:none; flex:0 0 auto;
+    margin-top:0; padding:0; border-top:none;
     grid-template-columns:auto auto auto;
   }
   .dock button{padding:6px 9px}
-  main{padding:18px 16px 50px}
-  .lines{flex-wrap:wrap}
-  .line-col{flex:1 1 44%}
-  .line-col.collapsed{flex:0 0 48px}
+  main{padding:18px 16px 50px; flex:1; min-height:0}
   .counters{grid-template-columns:repeat(3,1fr)}
+  .gb-head{flex-direction:column; gap:10px}
+  .gb-actions{justify-content:flex-start}
 }
 @media (max-width:620px){
-  .line-col{flex:1 1 100%}
+  .tgrid{grid-template-columns:1fr}
   .head{flex-direction:column; align-items:flex-start}
   .brand-t{font-size:13px}
   .btn-ai{font-size:11.5px; padding:5px 8px}
+  .gb-title{font-size:19px}
 }
 </style>
 </head>
@@ -576,21 +666,28 @@ textarea.autogrow{resize:none; overflow-y:hidden; min-height:52px; max-height:16
   </button>
 
   <div class="nav-group">
-    <div class="nav-group-lb">执行</div>
     <nav>
-      <button class="nav-item" data-view="lines">方向看板</button>
       <button class="nav-item" data-view="sprint">Sprint 排期</button>
-    </nav>
-  </div>
-
-  <div class="nav-group">
-    <div class="nav-group-lb">沉淀</div>
-    <nav>
       <button class="nav-item" data-view="pipeline">求职管线</button>
       <button class="nav-item" data-view="research">调研库</button>
       <button class="nav-item" data-view="review">复盘与总览</button>
     </nav>
   </div>
+
+  <section class="tree-sec" aria-label="方向与目标目录">
+    <div class="tree-head">
+      <span class="tree-lb">方向 / 目标</span>
+      <span class="tree-tools">
+        <button type="button" class="tree-btn" id="btnAddTrack" title="新建方向" aria-label="新建方向">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 2.3h-3A1.2 1.2 0 0 0 2.2 3.5v7.1a1.2 1.2 0 0 0 1.2 1.2h7.1a1.2 1.2 0 0 0 1.2-1.2v-3"/><path d="M10.9 1.9v3.4M9.2 3.6h3.4"/></svg>
+        </button>
+        <button type="button" class="tree-btn" id="btnAddGoal" title="新建目标" aria-label="新建目标">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.1" cy="7.9" r="4.3"/><circle cx="6.1" cy="7.9" r="1.3"/><path d="M11.2 1.6v3.2M9.6 3.2h3.2"/></svg>
+        </button>
+      </span>
+    </div>
+    <div class="tree" id="tree"></div>
+  </section>
 
   <div class="dock">
     <button id="btnExportSide">导出</button>
@@ -605,6 +702,7 @@ textarea.autogrow{resize:none; overflow-y:hidden; min-height:52px; max-height:16
 
 <script>
 "use strict";
+const APP_VERSION = "1.1.0";
 
 /* =========================================================
    常量
@@ -646,7 +744,13 @@ let filterJob = "全部";
 let sprintIdx = null;
 let reviewIdx = null;
 let showArchivedTracks = false;
-let filterGoalId = "ALL";
+const LOOSE_ID = "__LOOSE__";
+const TREE_SEL_KEY = "maker-board-goal-sel";
+let selectedGoalId = null;
+let treeExpanded = new Set();
+let treeInitialized = false;
+let gbFilter = "open";
+let gbView = "grid";
 let reviewTab = "weekly";
 const expandedTodayTasks = new Set();
 
@@ -829,6 +933,55 @@ function goalStats(gid) {
   const done = all.filter(t => t.status === "done").length;
   return { total: all.length, live: live.length, done: done };
 }
+/* 零散任务：没有挂载目标（或目标已不存在）的任务；归档方向的任务默认不计入 */
+function looseTasks() {
+  const archTracks = new Set((state.tracks || []).filter(tr => tr.status === "archived").map(tr => tr.id));
+  return state.tasks.filter(t => {
+    if (t.goalId && goalOf(t.goalId)) return false;
+    if (archTracks.has(t.trackId) && !showArchivedTracks) return false;
+    return true;
+  });
+}
+function isTrackVisible(tr) { return showArchivedTracks || tr.status !== "archived"; }
+function isGoalVisible(g) {
+  if (showArchivedTracks) return true;
+  if (g.status === "archived") return false;
+  const tr = (state.tracks || []).find(x => x.id === g.trackId);
+  return !tr || tr.status !== "archived";
+}
+function ensureGoalSelection() {
+  const goals = state.goals || [];
+  const first = !treeInitialized;
+  if (first) {
+    treeInitialized = true;
+    try { selectedGoalId = localStorage.getItem(TREE_SEL_KEY) || null; } catch (e) {}
+  }
+  if (selectedGoalId === LOOSE_ID) return;
+  const cur = selectedGoalId ? goals.find(x => x.id === selectedGoalId) : null;
+  if (cur && isGoalVisible(cur)) {
+    if (first && treeExpanded.size === 0) treeExpanded.add(cur.trackId);
+    return;
+  }
+  const fallback = goals.find(x => x.status !== "archived" && isGoalVisible(x)) || goals.find(isGoalVisible) || null;
+  selectedGoalId = fallback ? fallback.id : LOOSE_ID;
+  try { localStorage.setItem(TREE_SEL_KEY, selectedGoalId); } catch (e) {}
+  if (fallback) treeExpanded.add(fallback.trackId);
+}
+function setSelectedGoal(id) {
+  selectedGoalId = id;
+  try { localStorage.setItem(TREE_SEL_KEY, id); } catch (e) {}
+  if (id !== LOOSE_ID) {
+    const g = goalOf(id);
+    if (g) treeExpanded.add(g.trackId);
+  }
+}
+/* 新建任务 / 新建目标时默认落到当前选中目标所属的方向 */
+function selectableTrackId() {
+  const g = selectedGoalId && selectedGoalId !== LOOSE_ID ? goalOf(selectedGoalId) : null;
+  const active = activeTracks();
+  if (g && active.some(tr => tr.id === g.trackId)) return g.trackId;
+  return active[0] ? active[0].id : ((state.tracks[0] || {}).id || "A");
+}
 function nextTrackIdSuggestion() {
   const used = new Set((state.tracks || []).map(tr => tr.id));
   for (let code = 65; code <= 90; code++) {
@@ -877,7 +1030,7 @@ function archiveTrackData(trackId, reason) {
   });
   let droppedCount = 0;
   state.tasks.forEach(t => {
-    if (t.trackId === trackId && (t.status === "todo" || t.status === "doing")) {
+    if (t.trackId === trackId && isOpen(t)) {
       if (applyDrop(t, r)) droppedCount++;
     }
   });
@@ -891,7 +1044,7 @@ function archiveGoalData(goalId, reason) {
   g.archiveReason = r;
   let droppedCount = 0;
   state.tasks.forEach(t => {
-    if (t.goalId === goalId && (t.status === "todo" || t.status === "doing")) {
+    if (t.goalId === goalId && isOpen(t)) {
       if (applyDrop(t, r)) droppedCount++;
     }
   });
@@ -980,10 +1133,10 @@ function deleteTask(id) {
   const i = state.tasks.findIndex(t => t.id === id);
   if (i >= 0) { state.tasks.splice(i, 1); touch(); render(); }
 }
-function addTask(trackId, title) {
+function addTask(trackId, title, goalId, dueDate) {
   const t = {
     id: nextId(trackId), trackId: trackId, title: title,
-    goalId: null, stage: "", week: "", dueDate: null, deliverable: "",
+    goalId: goalId || null, stage: "", week: "", dueDate: dueDate || null, deliverable: "",
     acceptance: "", steps: [], estMinutes: 60, dropReason: "",
     priority: "P1", status: "todo", order: nextOrder(trackId),
     doneAt: null, note: "", history: [{ at: nowISO(), field: "created", from: null, to: title }],
@@ -993,14 +1146,6 @@ function addTask(trackId, title) {
   render();
   return t;
 }
-function reorderTrack(trackId, orderedIds) {
-  orderedIds.forEach((id, i) => {
-    const t = state.tasks.find(x => x.id === id);
-    if (t) t.order = (i + 1) * 10;
-  });
-  touch();
-}
-
 /* =========================================================
    派生
    ========================================================= */
@@ -1121,7 +1266,7 @@ function renderToday() {
 
   if (!b.over.length && !b.today.length && !b.week.length) {
     html += '<div class="empty"><div class="e-t">接下来 ' + (state.meta.horizonDays || 7) + ' 天没有到期任务</div>' +
-      '可以给候选任务定个截止日期，或者从「方向看板」里挑一件推进。</div>';
+      '可以给候选任务定个截止日期，或者从左侧目标树里挑一件推进。</div>';
   } else {
     html += group("逾期", b.over, "已经过了计划日期");
     html += group("今天到期", b.today);
@@ -1131,111 +1276,198 @@ function renderToday() {
 }
 
 /* =========================================================
-   渲染：五线（动态方向列 + 目标筛选 + 批量归档）
+   渲染：目标看板（左侧目标树 + 右侧目标任务工作台）
    ========================================================= */
-const FOLD_KEY = "maker-lines-folded";
-function foldedSet() {
-  try { return new Set(JSON.parse(localStorage.getItem(FOLD_KEY) || "[]")); }
-  catch (e) { return new Set(); }
+const CARET_ICON = '<svg width="10" height="10" viewBox="0 0 10 10"><path d="M3.2 1.6 L7.2 5 L3.2 8.4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function renderTree() {
+  const el = $("#tree");
+  if (!el) return;
+  const st = el.scrollTop;
+  const tracks = state.tracks || [];
+  const goals = state.goals || [];
+  let html = "";
+
+  tracks.filter(isTrackVisible).forEach(tr => {
+    const isArch = tr.status === "archived";
+    const ts = trackStats(tr.id);
+    const open = treeExpanded.has(tr.id);
+    const kids = goals.filter(g => g.trackId === tr.id && isGoalVisible(g));
+    html += '<div class="tr-block' + (open ? " open" : "") + '" data-group="' + tr.id + '">' +
+      '<div class="tr-row' + (isArch ? " archived" : "") + '" data-tr-toggle="' + tr.id + '" role="button" tabindex="0" aria-expanded="' + (open ? "true" : "false") + '" title="' + esc(tr.name + (tr.subtitle ? " · " + tr.subtitle : "")) + '">' +
+        '<span class="tr-caret">' + CARET_ICON + '</span>' +
+        '<span class="dot" style="background:' + tr.color + '"></span>' +
+        '<span class="tr-name">' + esc(tr.name) + '</span>' +
+        (isArch ? '<span class="gl-tag">归档</span>' : '') +
+        '<span class="tr-prog">' + ts.done + '/' + ts.live + '</span>' +
+        (!isArch ? '<button type="button" class="tr-arch" data-archive-track="' + tr.id + '" title="归档 / 推翻此方向">⊘</button>' : '') +
+      '</div>' +
+      '<div class="tr-kids">';
+    if (!kids.length) {
+      html += '<div class="tr-empty">' + (isArch ? '暂无目标' : ts.live > 0 ? '暂无目标 · 任务在「零散任务」' : '暂无目标，点右上角 + 新建') + '</div>';
+    } else {
+      kids.forEach(g => {
+        const gs = goalStats(g.id);
+        const on = selectedGoalId === g.id;
+        const gArch = g.status === "archived";
+        html += '<button type="button" class="gl-row' + (on ? " on" : "") + (gArch ? " archived" : "") + '" data-select-goal="' + g.id + '" style="--tc:' + tr.color + '" title="' + esc(g.title) + (g.targetDate ? " · 截止 " + g.targetDate : "") + '"' + (on ? ' aria-current="true"' : '') + '>' +
+          '<span class="gl-name">' + esc(g.title) + '</span>' +
+          (gArch ? '<span class="gl-tag">归档</span>' : '') +
+          '<span class="gl-prog">' + gs.done + '/' + gs.live + '</span>' +
+        '</button>';
+      });
+    }
+    html += '</div></div>';
+  });
+
+  // 零散任务虚拟入口：没有挂载 goalId 的任务
+  const loose = looseTasks();
+  const looseLive = loose.filter(t => t.status !== "dropped");
+  const looseDone = loose.filter(t => t.status === "done").length;
+  const looseOn = selectedGoalId === LOOSE_ID;
+  html += '<div class="tr-block loose-block">' +
+    '<button type="button" class="gl-row loose' + (looseOn ? " on" : "") + '" data-select-goal="' + LOOSE_ID + '" style="--tc:var(--muted)" title="没有挂载到任何目标的任务"' + (looseOn ? ' aria-current="true"' : '') + '>' +
+      '<span class="gl-name">零散任务</span>' +
+      '<span class="gl-prog">' + looseDone + '/' + looseLive.length + '</span>' +
+    '</button></div>';
+
+  const archCount = tracks.filter(tr => tr.status === "archived").length + goals.filter(g => g.status === "archived").length;
+  if (archCount > 0) {
+    html += '<div class="tree-foot"><button type="button" class="tree-arch-toggle" id="btnToggleArch" title="已归档的方向与目标默认隐藏">' +
+      (showArchivedTracks ? '隐藏已归档（' + archCount + '）' : '显示已归档（' + archCount + '）') +
+    '</button></div>';
+  }
+  el.innerHTML = html;
+  el.scrollTop = st;
 }
-function saveFolded(set) {
-  try { localStorage.setItem(FOLD_KEY, JSON.stringify(Array.from(set))); } catch (e) {}
+
+function gbTaskCard(t, showTrack) {
+  const r = remainOf(t);
+  const open = isOpen(t);
+  const dateCls = r === null ? "none" : (r < 0 && open) ? "over" : (r === 0 && open) ? "today" : "";
+  const st = STATUS[t.status] || STATUS.todo;
+  const cardCls = t.status === "done" ? " is-done" : t.status === "dropped" ? " is-dropped" : "";
+  const tr = trackOf(t.trackId);
+  const stage = (t.stage || "").trim();
+  const subText = showTrack ? (tr.name + (stage ? " · " + stage : "")) : stage;
+  const dueTitle = t.dueDate
+    ? ("截止 " + t.dueDate + (r < 0 && open ? "（已逾期 " + (-r) + " 天）" : r === 0 && open ? "（今天到期）" : ""))
+    : "未排截止日期";
+  return '<div class="tcard' + cardCls + '" data-id="' + t.id + '">' +
+    '<div class="tcard-main">' +
+      '<div class="tcard-title">' + esc(t.title) + '</div>' +
+      '<div class="tcard-sub">' +
+        (showTrack ? '<span class="dot" style="background:' + tr.color + '"></span>' : '') +
+        '<span class="tcard-stage">' + esc(subText || "未分阶段") + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="tcard-side">' +
+      '<span class="tc-date ' + dateCls + '" title="' + esc(dueTitle) + '">' + (t.dueDate ? fmtMD(t.dueDate) : "—") + '</span>' +
+      '<button type="button" class="pill tc-st ' + st.cls + '" data-cycle="' + t.id + '" title="左键切换状态 · 右键标记/解除阻塞">' + st.label + '</button>' +
+    '</div>' +
+  '</div>';
 }
-const FOLD_ICON = '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M7.5 2.5 L4 6 L7.5 9.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function renderLines() {
-  const folded = foldedSet();
-  const visibleTracks = state.tracks.filter(tr => showArchivedTracks || tr.status !== "archived");
-  const archivedCount = state.tracks.filter(tr => tr.status === "archived").length;
-  const opened = visibleTracks.filter(tr => !folded.has(tr.id)).length;
-  const goals = state.goals || [];
-  const activeGoals = goals.filter(g => g.status === "active");
-  const selectedGoal = filterGoalId !== "ALL" && filterGoalId !== "NONE" ? goalOf(filterGoalId) : null;
-  if (filterGoalId !== "ALL" && filterGoalId !== "NONE" && !selectedGoal) filterGoalId = "ALL";
+  ensureGoalSelection();
+  const isLoose = selectedGoalId === LOOSE_ID;
+  const goal = isLoose ? null : goalOf(selectedGoalId);
 
-  let html = '<div class="head"><div><h1>方向看板</h1><div class="sub">动态方向列 · 拖拽卡片改顺序或换线，支持目标筛选与一键批量归档。</div></div>' +
-    '<div class="head-actions">' +
-    (archivedCount > 0 ? '<button class="btn ghost" id="btnToggleArch">' + (showArchivedTracks ? '隐藏已归档(' + archivedCount + ')' : '显示已归档方向(' + archivedCount + ')') + '</button>' : '') +
-    (opened < visibleTracks.length ? '<button class="btn ghost" id="btnUnfold">展开全部</button>' : '') +
-    '<button class="btn" id="btnAddGoal">+ 新建目标</button>' +
-    '<button class="btn" id="btnAddTrack">+ 新建方向</button>' +
-    '<button class="btn primary" id="btnAdd">+ 新增任务</button></div></div>';
-
-  // 目标筛选栏
-  html += '<div class="goal-bar">' +
-    '<button class="goal-chip ' + (filterGoalId === "ALL" ? "on" : "") + '" data-goal-filter="ALL">全部目标</button>' +
-    '<button class="goal-chip ' + (filterGoalId === "NONE" ? "on" : "") + '" data-goal-filter="NONE">零散任务</button>';
-  goals.filter(g => g.status !== "archived" || filterGoalId === g.id).forEach(g => {
-    const gs = goalStats(g.id);
-    const tr = trackOf(g.trackId);
-    html += '<button class="goal-chip ' + (filterGoalId === g.id ? "on" : "") + '" data-goal-filter="' + g.id + '">' +
-      '<span class="dot" style="background:' + tr.color + '"></span>' +
-      esc(g.title) + ' <span style="font-size:10.5px;opacity:.75">' + gs.done + '/' + gs.live + '</span></button>';
-  });
-  html += '</div>';
-
-  if (selectedGoal) {
-    const gs = goalStats(selectedGoal.id);
-    const tr = trackOf(selectedGoal.trackId);
-    html += '<div class="goal-banner">' +
-      '<div><div style="font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:7px">' +
-      '<span class="dot" style="background:' + tr.color + '"></span>' + esc(selectedGoal.title) +
-      '<span class="pill">' + esc(selectedGoal.status === "archived" ? "已归档" : selectedGoal.status === "completed" ? "已完成" : "进行中") + '</span></div>' +
-      '<div style="font-size:12px;color:var(--muted);margin-top:3px">' +
-      (selectedGoal.description ? esc(selectedGoal.description) + " · " : "") +
-      '截止 ' + esc(selectedGoal.targetDate || "未定") + ' · 进度 ' + gs.done + '/' + gs.live +
-      (selectedGoal.archiveReason ? ' · 归档原因：' + esc(selectedGoal.archiveReason) : '') + '</div></div>' +
-      '<div style="display:flex;gap:6px">' +
-      '<button class="btn" data-edit-goal="' + selectedGoal.id + '">编辑目标</button>' +
-      (selectedGoal.status !== "archived" ? '<button class="btn" style="color:var(--red)" data-archive-goal="' + selectedGoal.id + '">归档 / 推翻此目标</button>' : '') +
-      '</div></div>';
+  if (!isLoose && !goal) {
+    return '<div class="head"><div><h1>目标看板</h1><div class="sub">单左栏承载方向与目标，右侧专注当前目标的任务工作台。</div></div></div>' +
+      '<div class="canvas-empty"><div class="e-t">还没有目标</div>' +
+      '在左侧目录树右上角点图标「新建方向」或「新建目标」，开始搭建你的目标看板。</div>';
   }
 
-  if (!visibleTracks.length) {
-    html += '<div class="empty"><div class="e-t">暂无活跃方向</div>点右上角「+ 新建方向」开始，或开启「显示已归档方向」。</div>';
+  const tr = goal ? trackOf(goal.trackId) : null;
+  const tc = goal ? tr.color : "var(--muted)";
+  const isArchGoal = !!(goal && goal.status === "archived");
+
+  const trackRank = {};
+  (state.tracks || []).forEach((x, i) => { trackRank[x.id] = i; });
+  const all = (isLoose ? looseTasks() : state.tasks.filter(t => t.goalId === goal.id)).slice()
+    .sort((a, b) => (isLoose ? ((trackRank[a.trackId] || 0) - (trackRank[b.trackId] || 0)) : 0) || ((a.order || 0) - (b.order || 0)));
+
+  const liveList = all.filter(t => t.status !== "dropped");
+  const cOpen = all.filter(t => t.status !== "done" && t.status !== "dropped").length;
+  const cAll = all.length;
+  const cDone = all.filter(t => t.status === "done").length;
+  const cDropped = all.filter(t => t.status === "dropped").length;
+  const done = cDone;
+
+  let list;
+  if (gbFilter === "done") list = all.filter(t => t.status === "done");
+  else if (gbFilter === "dropped") list = all.filter(t => t.status === "dropped");
+  else if (gbFilter === "all") list = all.slice();
+  else list = all.filter(t => t.status !== "done" && t.status !== "dropped");
+
+  let html = '<div class="gb-head"><div class="gb-head-l">';
+  if (isLoose) {
+    html += '<div class="gb-crumb">未挂载目标</div>' +
+      '<h1 class="gb-title">零散任务</h1>' +
+      '<div class="gb-desc">没有挂载到任何目标的任务。可以点开卡片补上所属目标，也可以把它们当作随时可推进的候补池。</div>';
+  } else {
+    const pct = liveList.length ? Math.round(done / liveList.length * 100) : 0;
+    html += '<div class="gb-crumb"><span class="gb-track"><span class="dot" style="background:' + tc + '"></span>' + esc(tr.name) + '</span>' +
+        (isArchGoal ? '<span class="gl-tag">已归档</span>' : '') + '</div>' +
+      '<h1 class="gb-title">' + esc(goal.title) + '</h1>' +
+      ((goal.description || "").trim() ? '<div class="gb-desc" title="' + esc(goal.description) + '">' + esc(goal.description) + '</div>' : '') +
+      '<div class="gb-prog">' +
+        '<div class="gb-bar"><div class="gb-fill" style="width:' + pct + '%;background:' + tc + '"></div></div>' +
+        '<span class="gb-cnt"><b>' + done + '</b> / ' + liveList.length + ' 已完成</span>' +
+        (goal.status === "completed" ? '<span class="gb-meta">目标已完成</span>' : '') +
+        (goal.targetDate ? '<span class="gb-meta">截止 ' + esc(goal.targetDate) + '</span>' : '') +
+        (isArchGoal && goal.archiveReason ? '<span class="gb-meta">归档原因：' + esc(goal.archiveReason) + '</span>' : '') +
+      '</div>';
+  }
+  html += '</div><div class="gb-actions">' +
+    (goal && !isArchGoal ? '<button type="button" class="btn danger" data-archive-goal="' + goal.id + '">归档目标</button>' : '') +
+    (goal ? '<button type="button" class="btn" data-edit-goal="' + goal.id + '">编辑目标</button>' : '') +
+    (!isArchGoal ? '<button type="button" class="btn primary" id="btnAdd">+ 新增任务</button>' : '') +
+  '</div></div>';
+
+  html += '<div class="gb-toolbar">' +
+    '<div class="gb-filters">' +
+      [["open", "未完成", cOpen], ["all", "全部", cAll], ["done", "已完成", cDone], ["dropped", "已放弃", cDropped]].map(x =>
+        '<button type="button" class="fchip' + (gbFilter === x[0] ? " on" : "") + '" data-gfilter="' + x[0] + '">' + x[1] + ' <span class="fc-n">' + x[2] + '</span></button>'
+      ).join("") +
+    '</div>' +
+    '<div class="gb-views" role="tablist" aria-label="任务视图">' +
+      '<button type="button" class="vbtn' + (gbView === "grid" ? " on" : "") + '" data-gview="grid">双列卡片</button>' +
+      '<button type="button" class="vbtn' + (gbView === "stage" ? " on" : "") + '" data-gview="stage">按阶段分组</button>' +
+    '</div>' +
+  '</div>';
+
+  if (!list.length) {
+    if (cAll === 0) {
+      html += '<div class="canvas-empty"><div class="e-t">' + (isLoose ? '没有零散任务' : '这个目标下还没有任务') + '</div>' +
+        (isArchGoal ? '这个目标已归档，下面没有任务。' : '点右上角「+ 新增任务」，会自动归到当前方向与当前目标下。') + '</div>';
+    } else {
+      html += '<div class="canvas-empty"><div class="e-t">当前筛选下没有任务</div>' +
+        '这个目标共有 ' + cAll + ' 项任务。 <button type="button" class="btn ghost" data-gfilter="all" style="padding:2px 8px;font-size:12px">查看全部 ' + cAll + ' 项</button></div>';
+    }
     return html;
   }
 
-  html += '<div class="lines">';
-  visibleTracks.forEach(tr => {
-    const isArch = tr.status === "archived";
-    let list = state.tasks.filter(t => t.trackId === tr.id);
-    if (filterGoalId === "NONE") list = list.filter(t => !t.goalId);
-    else if (filterGoalId !== "ALL") list = list.filter(t => t.goalId === filterGoalId);
-    list.sort((a, b) => (a.order || 0) - (b.order || 0));
-
-    const st = trackStats(tr.id);
-    const isF = folded.has(tr.id);
-    html += '<div class="line-col' + (isF ? " collapsed" : "") + (isArch ? " archived" : "") + '" data-track="' + tr.id + '">' +
-      '<div class="line-h"><span class="dot" style="background:' + tr.color + '"></span>' +
-      '<span class="nm" title="' + esc(tr.name) + (tr.subtitle ? " · " + esc(tr.subtitle) : "") + '">' + esc(tr.name) + (isArch ? "（已归档）" : "") + '</span>' +
-      '<span class="ct">' + st.done + "/" + st.live + '</span>' +
-      (!isArch ? '<button class="track-act" data-archive-track="' + tr.id + '" title="归档 / 推翻此方向">⊘</button>' : '') +
-      '<button class="fold" data-fold="' + tr.id + '" title="' + (isF ? "展开" : "折叠") + '">' + FOLD_ICON + '</button>' +
-      '</div>';
-    if (isArch && !isF && tr.archiveReason) {
-      html += '<div class="track-arch-note">归档原因：' + esc(tr.archiveReason) + '</div>';
-    }
-    html += '<div class="cards" data-track="' + tr.id + '">';
-    if (!list.length) html += '<div class="col-empty">空</div>';
+  const showTrack = isLoose;
+  if (gbView === "stage") {
+    const groups = {};
     list.forEach(t => {
-      const r = remainOf(t);
-      const over = r !== null && r < 0 && isOpen(t);
-      const stt = STATUS[t.status] || STATUS.todo;
-      const cardCls = t.status === "done" ? "is-done" : t.status === "dropped" ? "is-dropped" : "";
-      const stMark = t.status === "dropped" ? "×" : "✓";
-      const g = t.goalId ? goalOf(t.goalId) : null;
-      html += '<div class="card ' + cardCls + '" draggable="' + (isArch ? "false" : "true") + '" data-id="' + t.id + '">' +
-        (g ? '<div class="c-goal-tag" title="' + esc(g.title) + '">🎯 ' + esc(g.title) + '</div>' : '') +
-        '<div class="c-title">' + esc(t.title) + '</div>' +
-        '<div class="c-foot"><span class="c-st ' + t.status + '" data-cycle="' + t.id + '" title="点一下切换状态">' + stMark + '</span>' +
-        '<span class="c-stage">' + esc(t.stage || stt.label) + (t.estMinutes && t.estMinutes !== 60 ? " · " + t.estMinutes + "m" : "") + '</span>' +
-        '<span class="c-date ' + (over ? "over" : "") + '">' + (t.dueDate ? fmtMD(t.dueDate) : "—") + '</span></div>' +
-        '</div>';
+      const k = (t.stage || "").trim() || "未分阶段";
+      (groups[k] = groups[k] || []).push(t);
     });
-    html += '</div></div>';
-  });
-  html += '</div>';
+    const keys = Object.keys(groups).sort((a, b) => {
+      if (a === "未分阶段") return 1;
+      if (b === "未分阶段") return -1;
+      return a.localeCompare(b, "zh-CN", { numeric: true });
+    });
+    keys.forEach(k => {
+      html += '<div class="sgroup"><div class="sgroup-h">' + esc(k) + ' <span class="cnt">' + groups[k].length + ' 项</span></div>' +
+        '<div class="tgrid">' + groups[k].map(t => gbTaskCard(t, showTrack)).join("") + '</div></div>';
+    });
+  } else {
+    html += '<div class="tgrid">' + list.map(t => gbTaskCard(t, showTrack)).join("") + '</div>';
+  }
   return html;
 }
 
@@ -1606,16 +1838,18 @@ function render() {
   if (view === "overview") { reviewTab = "overview"; view = "review"; }
   const brandTitle = (state.meta && state.meta.title) || "Project Board";
   const bt = $("#brandT");
-  if (bt) bt.textContent = brandTitle;
+  if (bt) { bt.textContent = brandTitle; bt.title = brandTitle; }
   document.title = brandTitle + " · 项目管理";
   const el = $("#main");
   const map = {
     today: renderToday, lines: renderLines, sprint: renderSprint,
     pipeline: renderPipeline, research: renderResearch, review: renderReviewMerged,
   };
+  ensureGoalSelection();
   el.innerHTML = (map[view] || renderToday)();
   el.classList.toggle("wide", view === "lines");
   renderSideMeta();
+  renderTree();
   $$(".nav-item").forEach(x => x.classList.toggle("active", x.dataset.view === view));
 }
 
@@ -1886,9 +2120,15 @@ function confirmDelete(t) {
 /* =========================================================
    弹窗：新增任务 / 新建方向 / 目标管理 / 批量归档
    ========================================================= */
-function openAddDlg(trackId) {
+function openAddDlg(trackId, goalId) {
   const tracks = activeTracks();
-  const defaultTrack = trackId || (tracks[0] ? tracks[0].id : "A");
+  let defaultTrack = (trackId && tracks.some(x => x.id === trackId)) ? trackId : selectableTrackId();
+  if (!tracks.some(x => x.id === defaultTrack)) defaultTrack = tracks[0] ? tracks[0].id : "A";
+  let defaultGoal = goalId;
+  if (defaultGoal === undefined) {
+    const sg = selectedGoalId && selectedGoalId !== LOOSE_ID ? goalOf(selectedGoalId) : null;
+    defaultGoal = sg && sg.trackId === defaultTrack ? sg.id : "";
+  }
   const dlg = openModal(
     '<div class="dlg-h"><h3>新增任务</h3></div>' +
     '<div class="dlg-b">' +
@@ -1905,18 +2145,14 @@ function openAddDlg(trackId) {
     '<div class="dlg-f"><button class="btn ghost" data-close>取消</button>' +
     '<button class="btn primary" id="btnDoAdd">添加</button></div>'
   );
-  renderGoalOptions($("#aGoal"), $("#aTrack").value, filterGoalId || "", "（无）");
+  renderGoalOptions($("#aGoal"), $("#aTrack").value, defaultGoal || "", "（无）");
   $("#aTrack").onchange = () => renderGoalOptions($("#aGoal"), $("#aTrack").value, $("#aGoal").value, "（无）");
   $("#aTitle").focus();
   $("#btnDoAdd").onclick = () => {
     const title = $("#aTitle").value.trim();
     if (!title) return;
-    const t = addTask($("#aTrack").value, title);
-    const due = $("#aDue").value;
     const gid = $("#aGoal").value || null;
-    if (due) t.dueDate = due;
-    if (gid) t.goalId = gid;
-    if (due || gid) touch();
+    addTask($("#aTrack").value, title, gid, $("#aDue").value || null);
     dlg.close();
     render();
   };
@@ -1952,16 +2188,19 @@ function openAddTrackDlg() {
       id: id, name: name, subtitle: $("#trSub").value.trim(),
       color: $("#trColor").value, status: "active", archivedAt: null, archiveReason: "",
     });
+    treeExpanded.add(id);
     touch();
     dlg.close();
     render();
   };
 }
 
-function openGoalDlg(goalId) {
+function openGoalDlg(goalId, defaultTrackId) {
   const editing = goalId ? goalOf(goalId) : null;
   const tracks = activeTracks();
   if (!tracks.length && !editing) { alert("请先创建一个活跃方向。"); return; }
+  let defTrack = editing ? editing.trackId : (defaultTrackId && tracks.some(x => x.id === defaultTrackId) ? defaultTrackId : selectableTrackId());
+  if (!editing && !tracks.some(x => x.id === defTrack)) defTrack = tracks[0].id;
   const dlg = openModal(
     '<div class="dlg-h"><h3>' + (editing ? "编辑目标" : "新建目标（Goal）") + '</h3><button class="btn ghost" data-close>关闭</button></div>' +
     '<div class="dlg-b">' +
@@ -1969,7 +2208,7 @@ function openGoalDlg(goalId) {
       '<div class="field-2">' +
         '<div class="field"><label>所属方向</label><select id="gTrack">' +
           state.tracks.filter(x => x.status !== "archived" || (editing && editing.trackId === x.id))
-            .map(x => '<option value="' + x.id + '" ' + ((editing ? editing.trackId : tracks[0].id) === x.id ? "selected" : "") + '>' + x.id + " " + esc(x.name) + '</option>').join("") +
+            .map(x => '<option value="' + x.id + '" ' + (defTrack === x.id ? "selected" : "") + '>' + x.id + " " + esc(x.name) + '</option>').join("") +
         '</select></div>' +
         '<div class="field"><label>目标截止日</label><input type="date" id="gDate" value="' + esc(editing ? (editing.targetDate || "") : "") + '"></div>' +
       '</div>' +
@@ -1994,6 +2233,7 @@ function openGoalDlg(goalId) {
       editing.targetDate = $("#gDate").value || "";
       editing.description = $("#gDesc").value.trim();
       if ($("#gStatus")) editing.status = $("#gStatus").value;
+      if (selectedGoalId === editing.id) treeExpanded.add(editing.trackId);
     } else {
       const ng = {
         id: nextGoalId(),
@@ -2005,7 +2245,10 @@ function openGoalDlg(goalId) {
         archiveReason: "",
       };
       state.goals.push(ng);
-      filterGoalId = ng.id;
+      setSelectedGoal(ng.id);
+      view = "lines";
+      const mn = $("main");
+      if (mn) mn.scrollTop = 0;
     }
     touch();
     dlg.close();
@@ -2017,7 +2260,7 @@ function openArchiveDlg(kind, id) {
   const isTrack = kind === "track";
   const target = isTrack ? state.tracks.find(x => x.id === id) : goalOf(id);
   if (!target) return;
-  const openTasks = state.tasks.filter(t => (isTrack ? t.trackId === id : t.goalId === id) && (t.status === "todo" || t.status === "doing"));
+  const openTasks = state.tasks.filter(t => (isTrack ? t.trackId === id : t.goalId === id) && isOpen(t));
   const subGoals = isTrack ? (state.goals || []).filter(g => g.trackId === id && g.status === "active") : [];
   const label = isTrack ? (target.id + " · " + target.name) : target.title;
 
@@ -2030,7 +2273,7 @@ function openArchiveDlg(kind, id) {
         '1. 先在 <code>data/bak/</code> 生成强制备份快照；<br>' +
         '2. 将该' + (isTrack ? "方向" : "目标") + '状态设为 <code>archived</code>' +
         (subGoals.length ? '（同步归档旗下 ' + subGoals.length + ' 个活跃目标）' : '') + '；<br>' +
-        '3. 自动把旗下 <b>' + openTasks.length + '</b> 条未完成（未开始/进行中）任务转为「已放弃」并记录历史。' +
+        '3. 自动把旗下 <b>' + openTasks.length + '</b> 条未完成（未开始 / 进行中 / 阻塞）任务转为「已放弃」并记录历史。' +
       '</div>' +
       '<div class="field"><label style="color:var(--red)">归档 / 推翻原因（必填）</label>' +
       '<textarea id="archReason" placeholder="记下你现在为什么决定放下它，之后复盘时能回看"></textarea></div>' +
@@ -2054,10 +2297,11 @@ function openArchiveDlg(kind, id) {
     await saveNow(false);
     if (isTrack) archiveTrackData(id, reason);
     else archiveGoalData(id, reason);
-    if (!isTrack && filterGoalId === id) filterGoalId = "ALL";
     state.updatedAt = nowISO();
     await saveNow(true);
     dlg.close();
+    const mn = $("main");
+    if (mn) mn.scrollTop = 0;
     render();
   };
 }
@@ -2163,13 +2407,19 @@ async function openAiConfigDlg(onDone) {
         '<button class="btn" id="btnCfgWipe" style="color:var(--red)">清空所有数据（恢复空白模板）</button>' +
       '</div>' +
     '</div>' +
-    '<div class="dlg-f"><button class="btn ghost" id="btnCfgCancel">取消</button>' +
+    '<div class="dlg-f"><span style="margin-right:auto;font-size:11px;color:var(--faint)">Project Board v' + APP_VERSION + ' · 数据格式 v' + (state.version || 2) + '</span>' +
+    '<button class="btn ghost" id="btnCfgCancel">取消</button>' +
     '<button class="btn primary" id="btnCfgSave">保存配置</button></div>'
   );
-  const closeOrReturn = () => {
-    dlg.close();
-    if (typeof onDone === "function") onDone(false);
+  let configDone = false;
+  const finish = (saved, payload) => {
+    if (configDone) return;
+    configDone = true;
+    if (typeof onDone === "function") onDone(saved, payload);
   };
+  // Esc / 关闭 / 取消 / 保存都会触发 close 事件；只回调一次，避免按 Esc 时整个流程直接结束
+  dlg.addEventListener("close", () => finish(false), { once: true });
+  const closeOrReturn = () => { dlg.close(); finish(false); };
   $("#btnCfgBack").onclick = closeOrReturn;
   $("#btnCfgCancel").onclick = closeOrReturn;
   $("#btnCfgWipe").onclick = async () => {
@@ -2179,6 +2429,7 @@ async function openAiConfigDlg(onDone) {
       const res = await fetch("/api/reset", { method: "POST" });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || ("HTTP " + res.status));
+      configDone = true;
       dlg.close();
       location.reload();
     } catch (e) {
@@ -2220,7 +2471,7 @@ async function openAiConfigDlg(onDone) {
         render();
       }
       dlg.close();
-      if (typeof onDone === "function") onDone(true, payload);
+      finish(true, payload);
     } catch (e) {
       alert("保存配置失败：" + e.message);
     }
@@ -2446,46 +2697,63 @@ ${schedRule}
 }`;
 }
 
-/* 场景 C：已有 AI 对话 → 直接生成 JSON 的格式说明 */
-function buildImportSpecPrompt() {
-  const tracksSummary = activeTracks().map(tr => {
-    return "- " + tr.id + "（" + tr.name + "）：" + (tr.subtitle || "无副标题");
-  }).join("\n") || "（暂无）";
-  const goalsSummary = (state.goals || []).filter(g => g.status === "active").map(g =>
-    "- " + g.id + " [" + g.trackId + "] " + g.title + "（截止 " + (g.targetDate || "未定") + "）"
-  ).join("\n") || "（无）";
-  const sugId = nextTrackIdSuggestion();
+/* 场景 C：已有 AI 对话 → 直接生成 JSON 的格式说明
+   归到哪个方向由用户在界面上先定好，格式说明只允许出现这一个方向代号。 */
+const TRACK_PALETTE = ["#3E6152", "#2E75B6", "#C55A11", "#7030A0", "#B03A5B", "#548235", "#2B7A78", "#8C564B"];
+
+function importTarget(ctx) {
+  const act = activeTracks();
+  const cur = act.find(t => t.id === ctx.importTrack);
+  if (cur) return { code: cur.id, track: cur, isNew: false };
+  const code = ctx.importNewCode || nextTrackIdSuggestion();
+  return { code: code, track: null, isNew: true };
+}
+
+function buildImportSpecPrompt(ctx) {
+  const tgt = importTarget(ctx);
+  const code = tgt.code;
+  const isNew = tgt.isNew;
+  const goalLines = (state.goals || []).filter(g => g.status !== "archived" && !isNew && g.trackId === code).map(g =>
+    "- " + g.id + " " + g.title + "（截止 " + (g.targetDate || "未定") + "）"
+  ).join("\n") || "（该方向暂无已有目标；请用 newGoals + tempId 新建）";
+  const targetLine = isNew
+    ? "新建方向，固定代号 " + code + "（名称、副标题、颜色由你根据内容决定，用户不填写；导入时系统会按你的设定创建）"
+    : code + "（" + tgt.track.name + "）" + (tgt.track.subtitle ? " · " + tgt.track.subtitle : "");
+  const existingIds = activeTracks().map(t => t.id).join(" / ") || "（无）";
+  const newTracksBlock = isNew
+    ? '[ { "id": "' + code + '", "name": "你起的 2-8 字方向名称", "subtitle": "一句话定位", "color": "#2E75B6" } ]'
+    : "[]";
   return `你是一个严格输出纯 JSON 的个人项目管理助手。
 请把我接下来发给你的内容（目标、计划、讨论结论或聊天记录），整理成下面这个 JSON 结构。
 只输出纯 JSON，不要任何解释文字，不要 markdown 代码块。
 
 【今天日期】${todayISO()}（${weekdayCn(todayISO())}）
-【现有活跃方向（可直接使用的 trackId）】
-${tracksSummary}
-【现有活跃目标（可直接引用的 goalId）】
-${goalsSummary}
-【可用的新方向代号】${sugId}
+【本次唯一归属方向】${targetLine}
+【现有活跃方向代号（仅作参考）】${existingIds}
+【该方向下已有的活跃目标（可直接作为 goalRef 引用）】
+${goalLines}
 
-整理规则：
-1. 只有在我明确要归档 / 推翻某个方向或目标时，才填 archiveTracks / archiveGoals，否则留空数组。
-2. 需要新建方向时才填 newTracks；否则留空数组。新建方向的 id 用上面的可用代号。
-3. newGoals 可留空数组；每条用 tempId 给一个临时编号（如 NEW_G1），newTasks 里通过 goalRef 引用它。
-4. newTasks 每条必须是 30~90 分钟内可以独立启动的原子动作，estMinutes 取 30~90；dueDate 用 YYYY-MM-DD；priority 只能是 P0 / P1 / P2。
-5. 每条任务都必须有 acceptance（做到什么程度算完成）和 2~4 条 steps（具体动作）。
-6. 涉及已有方向时，trackId 必须使用上面的现有方向 ID；不确定的字段留空字符串即可。
+整理规则（必须逐条遵守）：
+1. 只归入一个方向：所有 newGoals.trackId、newTasks.trackId 必须精确写 "${code}"，不得出现其他任何方向代号；每条 newTask 的 stage 必须以 "${code}" 开头（例如 "${code}1 阶段名"）。${isNew ? "不要使用上面的任何现有方向代号。" : "不要新建方向，也不要引用其他方向。"}
+2. newTracks：${isNew ? '必须且只能包含 1 项，id 固定为 "' + code + '"；name 给 2-8 字方向名称，subtitle 写一句话定位，color 从 ' + TRACK_PALETTE.join(" / ") + " 中选一个。由你直接决定，不要留空。" : "必须为空数组 []（该方向已经存在）。"}
+3. archiveTracks / archiveGoals 必须为空数组 []：场景 C 只导入新增内容，不归档、不删除任何现有内容。
+4. 目标：如果材料是一个明确的新目标，写进 newGoals：tempId 用 "NEW_G1" 这类临时编号，trackId 固定 "${code}"，targetDate 用 YYYY-MM-DD；如果只是给已有目标补充任务，newGoals 可以为 []，newTasks.goalRef 直接写上面列出的已有目标 ID。newTasks.goalRef 只能填 newGoals 的 tempId 或上面列出的已有目标 ID；确实无法归属任何目标时留空字符串。
+5. newTasks 每条必须是 30~90 分钟内可独立启动的原子动作，estMinutes 取 30~90；dueDate 用 YYYY-MM-DD；priority 只能是 P0 / P1 / P2。
+6. 每条任务都必须有 acceptance（做到什么程度算完成）和 2~4 条 steps（具体动作）。
+7. 不确定的可选字段留空字符串即可，不要省略 trackId。
 
 输出 Schema：
 {
   "summary": "一句话说明这次整理 / 规划的结果",
-  "archiveTracks": [ { "trackId": "现有方向ID", "reason": "归档原因" } ],
-  "archiveGoals": [ { "goalId": "现有目标ID", "reason": "归档原因" } ],
-  "newTracks": [ { "id": "${sugId}", "name": "方向名称", "subtitle": "一句话定位", "color": "#2E6FB5" } ],
-  "newGoals": [ { "tempId": "NEW_G1", "trackId": "A", "title": "目标名称", "description": "目标说明", "targetDate": "YYYY-MM-DD" } ],
+  "archiveTracks": [],
+  "archiveGoals": [],
+  "newTracks": ${newTracksBlock},
+  "newGoals": [ { "tempId": "NEW_G1", "trackId": "${code}", "title": "目标名称", "description": "目标说明", "targetDate": "YYYY-MM-DD" } ],
   "newTasks": [
     {
-      "trackId": "A",
+      "trackId": "${code}",
       "goalRef": "NEW_G1",
-      "stage": "A1 阶段名",
+      "stage": "${code}1 阶段名",
       "title": "具体动作标题",
       "dueDate": "YYYY-MM-DD",
       "estMinutes": 60,
@@ -2499,6 +2767,147 @@ ${goalsSummary}
 
 下面是我要整理的内容：
 `;
+}
+
+/* 场景 C 解析后：只做“准备”不做归属改写——清掉导入场景不该生效的归档建议，
+   新方向模式下确保 newTracks 里有且只有目标代号对应的那条（缺省时系统兜底命名）。 */
+function prepareImportProposal(p, ctx) {
+  const tgt = importTarget(ctx);
+  const code = tgt.code;
+  p._keepTracks = [];
+  p.archiveTracks.forEach(a => { a.checked = false; });
+  p.archiveGoals.forEach(a => { a.checked = false; });
+  const metas = p.newTracks.slice();
+  if (tgt.isNew) {
+    const exact = metas.find(x => x.id === code && x.name);
+    const named = exact || metas.find(x => x.name) || null;
+    const firstGoal = p.newGoals.find(g => g.title) || null;
+    const validColor = named && /^#[0-9a-fA-F]{6}$/.test(named.color || "") ? named.color : "";
+    p.newTracks = [{
+      checked: true,
+      id: code,
+      name: named && named.name ? named.name : (firstGoal ? firstGoal.title.slice(0, 12) : "新方向 " + code),
+      subtitle: named ? (named.subtitle || "") : "",
+      color: validColor || TRACK_PALETTE[(state.tracks || []).length % TRACK_PALETTE.length],
+      _autoNamed: !named,
+    }].concat(metas.filter(x => x.id !== code).map(x => { x.checked = false; return x; }));
+  } else {
+    p.newTracks = metas.map(x => { x.checked = false; return x; });
+  }
+}
+
+/* 校验：返回 { target, tracks:[], goals:[] }；tracks/goals 任一非空即视为需要用户处理、禁止应用 */
+function collectImportIssues(p, ctx) {
+  const tgt = importTarget(ctx);
+  const targetCode = tgt.code;
+  const actIds = new Set(activeTracks().map(t => t.id));
+  const archIds = new Set((state.tracks || []).filter(t => t.status === "archived").map(t => t.id));
+  const newChecked = new Set(p.newTracks.filter(t => t.checked).map(t => t.id));
+  const keep = new Set(p._keepTracks || []);
+  const groups = new Map();
+  const register = raw => {
+    const tid = String(raw || "").trim();
+    if (tid === targetCode) return null;
+    if (keep.has(tid) && (actIds.has(tid) || newChecked.has(tid))) return null;
+    const key = tid || "__BLANK__";
+    if (!groups.has(key)) groups.set(key, { key: key, tid: tid, goals: [], tasks: [], kind: "", canKeep: false });
+    return groups.get(key);
+  };
+  p.newGoals.forEach((ng, i) => { if (ng.checked) { const g = register(ng.trackId); if (g) g.goals.push(i); } });
+  p.newTasks.forEach((nt, i) => { if (nt.checked) { const g = register(nt.trackId); if (g) g.tasks.push(i); } });
+  const tracks = Array.from(groups.values()).map(g => {
+    if (!g.tid) g.kind = "blank";
+    else if (actIds.has(g.tid)) { g.kind = "existing"; g.canKeep = true; }
+    else if (archIds.has(g.tid)) g.kind = "archived";
+    else if (p.newTracks.some(x => x.id === g.tid)) { g.kind = "newmeta"; g.canKeep = true; }
+    else if (/^[A-Z0-9]{1,4}$/.test(g.tid)) { g.kind = "unknown"; g.canKeep = true; }
+    else g.kind = "invalid";
+    return g;
+  });
+  if (tracks.length) return { target: tgt, tracks: tracks, goals: [] };
+
+  // 方向都对齐后再查目标引用
+  const newByTemp = {};
+  p.newGoals.forEach(ng => { if (ng.checked && ng.tempId) newByTemp[ng.tempId] = ng; });
+  const gmap = new Map();
+  p.newTasks.forEach((nt, i) => {
+    if (!nt.checked) return;
+    const ref = String(nt.goalRef || "").trim();
+    if (!ref) return;
+    let problem = "";
+    const ng = newByTemp[ref];
+    if (ng) {
+      if (ng.trackId !== nt.trackId) problem = "mismatch";
+    } else {
+      const eg = goalOf(ref);
+      if (!eg) problem = "missing";
+      else if (eg.status === "archived") problem = "archived";
+      else if (eg.trackId !== nt.trackId) problem = "mismatch";
+    }
+    if (!problem) return;
+    if (!gmap.has(ref)) gmap.set(ref, { ref: ref, tasks: [], problem: problem });
+    gmap.get(ref).tasks.push(i);
+  });
+  return { target: tgt, tracks: [], goals: Array.from(gmap.values()) };
+}
+
+function mergeImportTrack(p, ctx, key) {
+  const tgt = importTarget(ctx);
+  const tid = key === "__BLANK__" ? "" : key;
+  const same = v => String(v || "").trim() === tid;
+  p.newGoals.forEach(ng => { if (ng.checked && same(ng.trackId)) ng.trackId = tgt.code; });
+  p.newTasks.forEach(nt => { if (nt.checked && same(nt.trackId)) nt.trackId = tgt.code; });
+  if (tid && tid !== tgt.code) {
+    p.newTracks.forEach(x => { if (x.id === tid) x.checked = false; });
+    p._keepTracks = (p._keepTracks || []).filter(x => x !== tid);
+  }
+}
+
+function keepImportTrack(p, tid) {
+  if (!tid) return;
+  p._keepTracks = p._keepTracks || [];
+  if (!p._keepTracks.includes(tid)) p._keepTracks.push(tid);
+  if (activeTracks().some(t => t.id === tid)) return;
+  let nt = p.newTracks.find(x => x.id === tid);
+  if (!nt) {
+    const firstGoal = p.newGoals.find(g => String(g.trackId || "").trim() === tid && g.title);
+    nt = {
+      checked: true, id: tid,
+      name: firstGoal ? firstGoal.title.slice(0, 12) : ("方向 " + tid),
+      subtitle: "", color: TRACK_PALETTE[(state.tracks || []).length % TRACK_PALETTE.length], _autoNamed: true,
+    };
+    p.newTracks.push(nt);
+  }
+  nt.checked = true;
+}
+
+function clearIssueGoalRefs(p, ref) {
+  p.newTasks.forEach(nt => { if (String(nt.goalRef || "").trim() === ref) nt.goalRef = ""; });
+}
+
+/* 场景 A / B 的通用校验：只读提示，不提供一键改写 */
+function collectGenericIssues(p) {
+  const okTracks = new Set(activeTracks().map(t => t.id));
+  (p.newTracks || []).forEach(nt => { if (nt.checked) okTracks.add(nt.id); });
+  const newTemps = {};
+  (p.newGoals || []).forEach(ng => { if (ng.checked && ng.tempId) newTemps[ng.tempId] = ng; });
+  const issues = [];
+  (p.newGoals || []).forEach(ng => {
+    if (ng.checked && !okTracks.has(ng.trackId)) issues.push("目标「" + ng.title + "」的方向「" + (ng.trackId || "空") + "」未定义或已归档");
+  });
+  (p.newTasks || []).forEach(nt => {
+    if (!nt.checked) return;
+    if (!okTracks.has(nt.trackId)) issues.push("任务「" + nt.title + "」的方向「" + (nt.trackId || "空") + "」未定义或已归档");
+    const ref = String(nt.goalRef || "").trim();
+    if (!ref) return;
+    const ng = newTemps[ref];
+    const eg = ng ? null : goalOf(ref);
+    const gt = ng ? ng.trackId : (eg ? eg.trackId : null);
+    if (gt === null) issues.push("任务「" + nt.title + "」引用的目标「" + ref + "」不存在");
+    else if (eg && eg.status === "archived") issues.push("任务「" + nt.title + "」引用的目标「" + ref + "」已归档");
+    else if (gt !== nt.trackId) issues.push("任务「" + nt.title + "」的方向与所引用目标「" + ref + "」不一致");
+  });
+  return issues;
 }
 
 async function applyAiProposal(proposal) {
@@ -2544,10 +2953,10 @@ async function applyAiProposal(proposal) {
   const goalMap = {};
   (proposal.newGoals || []).forEach(ng => {
     if (!ng.checked) return;
-    const matchedNewTrack = (proposal.newTracks || []).find(t => t.id === ng.trackId || t._resolvedId === ng.trackId);
+    const matchedNewTrack = (proposal.newTracks || []).find(t => t.checked && (t.id === ng.trackId || t._resolvedId === ng.trackId));
     let tid = matchedNewTrack && matchedNewTrack._resolvedId ? matchedNewTrack._resolvedId : ng.trackId;
-    if (!state.tracks.some(x => x.id === tid)) {
-      tid = (activeTracks()[0] || state.tracks[0] || { id: "A" }).id;
+    if (!state.tracks.some(x => x.id === tid && x.status !== "archived")) {
+      throw new Error("目标「" + ng.title + "」的所属方向「" + (ng.trackId || "空") + "」未定义或已归档，已停止应用，请返回预览页处理。");
     }
     const gid = nextGoalId();
     state.goals.push({
@@ -2560,15 +2969,24 @@ async function applyAiProposal(proposal) {
 
   (proposal.newTasks || []).forEach(nt => {
     if (!nt.checked) return;
-    const matchedNewTrack = (proposal.newTracks || []).find(t => t.id === nt.trackId || t._resolvedId === nt.trackId);
+    const matchedNewTrack = (proposal.newTracks || []).find(t => t.checked && (t.id === nt.trackId || t._resolvedId === nt.trackId));
     let tid = matchedNewTrack && matchedNewTrack._resolvedId ? matchedNewTrack._resolvedId : nt.trackId;
-    if (!state.tracks.some(x => x.id === tid)) {
-      tid = (activeTracks()[0] || state.tracks[0] || { id: "A" }).id;
+    if (!state.tracks.some(x => x.id === tid && x.status !== "archived")) {
+      throw new Error("任务「" + nt.title + "」的方向「" + (nt.trackId || "空") + "」未定义或已归档，已停止应用，请返回预览页处理。");
     }
     let gid = null;
     if (nt.goalRef) {
-      if (goalMap[nt.goalRef]) gid = goalMap[nt.goalRef];
-      else if (goalOf(nt.goalRef)) gid = nt.goalRef;
+      if (goalMap[nt.goalRef]) {
+        gid = goalMap[nt.goalRef];
+      } else if (goalOf(nt.goalRef)) {
+        const eg = goalOf(nt.goalRef);
+        if (eg.status === "archived" || eg.trackId !== tid) {
+          throw new Error("任务「" + nt.title + "」引用的目标「" + nt.goalRef + "」已归档或与任务方向不一致，已停止应用。");
+        }
+        gid = nt.goalRef;
+      } else {
+        throw new Error("任务「" + nt.title + "」引用的目标「" + nt.goalRef + "」不存在，已停止应用，请返回预览页处理。");
+      }
     }
     const id = nextId(tid);
     state.tasks.push({
@@ -2607,12 +3025,15 @@ async function openAiModal() {
   } catch (e) {}
 
   const tracks = activeTracks();
+  const defImportTrack = tracks.some(t => t.id === selectableTrackId()) ? selectableTrackId() : (tracks[0] ? tracks[0].id : "__NEW__");
   const ctx = {
     step: 1,
     mode: "decompose",
     goalTitle: "",
     goalDesc: "",
     trackChoice: tracks[0] ? tracks[0].id : "__NEW__",
+    importTrack: defImportTrack,
+    importNewCode: nextTrackIdSuggestion(),
     newTrackName: "",
     targetDate: addDays(todayISO(), 21),
     instruction: "",
@@ -2636,6 +3057,7 @@ async function openAiModal() {
       const cls = ctx.step === d.n ? "on" : ctx.step > d.n ? "done" : "";
       return '<span class="ai-step ' + cls + '">' + d.label + '</span>';
     }).join("") + '</div>';
+    let applyBlocked = false;
 
     if (ctx.step === 1) {
       bodyHtml +=
@@ -2655,17 +3077,29 @@ async function openAiModal() {
         '</div>';
 
       if (ctx.mode === "import") {
+        const impTgt = importTarget(ctx);
         bodyHtml +=
           '<div class="review-box" style="margin-bottom:12px;font-size:12.5px;line-height:1.7">' +
-            '已经在别的 AI 里聊完了？点下面「复制格式说明」发给它，它会按网页认识的格式吐一份 JSON；' +
-            '把那份 JSON 粘回这里，就能直接预览差异并导入。' +
+            '已经在别的 AI 里聊完了？先选好这批内容归到哪个方向，再点「复制格式说明」发给 AI；拿到 JSON 粘回下面就能预览差异并导入。' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>这批内容归到哪个方向</label>' +
+            '<select id="aiImportTrack">' +
+              tracks.map(tr => '<option value="' + tr.id + '" ' + (!impTgt.isNew && impTgt.code === tr.id ? "selected" : "") + '>' + tr.id + " " + esc(tr.name) + '</option>').join("") +
+              '<option value="__NEW__" ' + (impTgt.isNew ? "selected" : "") + '>+ 新建方向（代号 ' + esc(ctx.importNewCode) + '，名称由 AI 决定）</option>' +
+            '</select>' +
+            '<div style="font-size:11.5px;color:var(--faint);margin-top:5px;line-height:1.6">' +
+              (impTgt.isNew
+                ? '不需要填名称、副标题、颜色：AI 会按内容直接起名、写定位、选颜色（没给时系统自动兜底）。下面的格式说明只允许出现代号 ' + esc(ctx.importNewCode) + '。'
+                : '所有新建目标和任务都会固定归到「' + esc(impTgt.code + " " + impTgt.track.name) + '」，AI 不能新建或使用其他方向。') +
+            '</div>' +
           '</div>' +
           '<div class="field">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">' +
               '<label style="margin:0">JSON 格式说明（发给 AI）</label>' +
               '<button type="button" class="btn" id="btnCopyImportSpec" style="padding:4px 10px;font-size:12px">复制格式说明</button>' +
             '</div>' +
-            '<textarea id="aiImportSpec" readonly style="min-height:210px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#FAFAF7">' + esc(buildImportSpecPrompt()) + '</textarea>' +
+            '<textarea id="aiImportSpec" readonly style="min-height:210px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#FAFAF7">' + esc(buildImportSpecPrompt(ctx)) + '</textarea>' +
           '</div>' +
           '<div class="field">' +
             '<label>粘贴 AI 返回的 JSON</label>' +
@@ -2784,33 +3218,74 @@ async function openAiModal() {
       }
     } else if (ctx.step === 3 && ctx.proposal) {
       const p = ctx.proposal;
+      const impIssues = ctx.mode === "import" ? collectImportIssues(p, ctx) : null;
+      const genIssues = ctx.mode === "import" ? [] : collectGenericIssues(p);
+      const impBlocked = !!(impIssues && (impIssues.tracks.length || impIssues.goals.length));
+      applyBlocked = impBlocked || genIssues.length > 0;
       if (p.summary) {
         bodyHtml += '<div class="review-box" style="background:var(--accent-soft);border-color:#D8E3DA;color:var(--accent);font-size:13px;margin-bottom:12px">' + esc(p.summary) + '</div>';
       }
+      if (impBlocked) {
+        const tgt = impIssues.target;
+        const namedNew = p.newTracks.find(x => x.checked && x.id === tgt.code);
+        const mergeLabel = tgt.isNew
+          ? "并入新方向 " + tgt.code + (namedNew && namedNew.name ? "「" + namedNew.name + "」" : "")
+          : "并入 " + tgt.code + " " + tgt.track.name;
+        const countTxt = g => [g.goals.length ? g.goals.length + " 个目标" : "", g.tasks.length ? g.tasks.length + " 条任务" : ""].filter(Boolean).join("、");
+        bodyHtml += '<div class="fix-box"><div class="fix-box-h">下面这些方向 / 目标问题处理完才能应用</div>';
+        impIssues.tracks.forEach(g => {
+          let msg = "";
+          if (g.kind === "blank") msg = "有 " + countTxt(g) + " 没写方向（空字符串）";
+          else if (g.kind === "existing") {
+            const et = (state.tracks || []).find(x => x.id === g.tid);
+            msg = "AI 把 " + countTxt(g) + " 放到了「" + g.tid + (et ? " " + et.name : "") + "」，不在你选定的方向里";
+          } else if (g.kind === "archived") msg = "AI 把 " + countTxt(g) + " 放进了已归档的方向「" + g.tid + "」";
+          else if (g.kind === "invalid") msg = "AI 使用了无效的方向代号「" + g.tid + "」（" + countTxt(g) + "）";
+          else msg = "AI 使用了未定义的方向代号「" + g.tid + "」（" + countTxt(g) + "）";
+          const keepLabel = g.kind === "existing" ? "保留在 " + g.tid + " 方向" : "新建为独立方向 " + g.tid;
+          bodyHtml += '<div class="fix-item"><div>' + esc(msg) + '</div><div class="fix-actions">' +
+            '<button type="button" class="btn primary" data-fix-merge="' + esc(g.key) + '">' + esc(mergeLabel) + '</button>' +
+            (g.canKeep ? '<button type="button" class="btn" data-fix-keep="' + esc(g.tid) + '">' + esc(keepLabel) + '</button>' : '') +
+            '</div></div>';
+        });
+        impIssues.goals.forEach(gi => {
+          const why = gi.problem === "missing" ? "不存在" : gi.problem === "archived" ? "已归档" : "与任务所属方向不一致";
+          bodyHtml += '<div class="fix-item"><div>有 ' + gi.tasks.length + ' 条任务引用的目标「' + esc(gi.ref) + "」" + why + '</div>' +
+            '<div class="fix-actions"><button type="button" class="btn" data-fix-goal-clear="' + esc(gi.ref) + '">清空这些任务的所属目标（转为零散任务）</button></div></div>';
+        });
+        bodyHtml += '</div>';
+      } else if (genIssues.length) {
+        bodyHtml += '<div class="fix-box"><div class="fix-box-h">有 ' + genIssues.length + ' 处方向或目标引用不合法，处理前不能应用</div>' +
+          genIssues.map(s => '<div class="fix-item"><div>' + esc(s) + '</div></div>').join("") +
+          '<div style="font-size:11.5px;color:var(--muted);margin-top:4px">请返回上一步重新生成，或取消勾选相关条目后再应用。</div></div>';
+      }
       if (p.archiveTracks.length || p.archiveGoals.length) {
-        bodyHtml += '<div class="diff-sec"><div class="diff-sec-h">1. 归档 / 废弃操作（勾选确认）</div>';
+        bodyHtml += '<div class="diff-sec"><div class="diff-sec-h">1. 归档 / 废弃操作（勾选确认）' +
+          (ctx.mode === "import" ? '<span style="font-weight:400;color:var(--faint)"> · 场景 C 只导入新增内容，以下建议已默认取消勾选</span>' : '') + '</div>';
         p.archiveTracks.forEach((a, i) => {
           const tr = state.tracks.find(x => x.id === a.trackId);
-          const openCnt = state.tasks.filter(t => t.trackId === a.trackId && (t.status === "todo" || t.status === "doing")).length;
+          const openCnt = state.tasks.filter(t => t.trackId === a.trackId && isOpen(t)).length;
           bodyHtml += '<label class="diff-item warn"><input type="checkbox" data-arch-tr="' + i + '" ' + (a.checked ? "checked" : "") + '>' +
             '<div><b>[归档方向] ' + esc(a.trackId) + (tr ? " · " + esc(tr.name) : "（未找到该方向）") + '</b>' +
             '<div class="diff-task-meta">将同步把旗下 <b>' + openCnt + '</b> 条未完成任务转为 dropped · 原因：' + esc(a.reason) + '</div></div></label>';
         });
         p.archiveGoals.forEach((a, i) => {
           const g = goalOf(a.goalId);
-          const openCnt = state.tasks.filter(t => t.goalId === a.goalId && (t.status === "todo" || t.status === "doing")).length;
+          const openCnt = state.tasks.filter(t => t.goalId === a.goalId && isOpen(t)).length;
           bodyHtml += '<label class="diff-item warn"><input type="checkbox" data-arch-gl="' + i + '" ' + (a.checked ? "checked" : "") + '>' +
             '<div><b>[归档目标] ' + esc(a.goalId) + (g ? " · " + esc(g.title) : "") + '</b>' +
             '<div class="diff-task-meta">将把旗下 <b>' + openCnt + '</b> 条未完成任务转为 dropped · 原因：' + esc(a.reason) + '</div></div></label>';
         });
         bodyHtml += '</div>';
       }
-      if (p.newTracks.length || p.newGoals.length) {
+      const shownNewTracks = p.newTracks.map((nt, i) => ({ nt, i })).filter(x => ctx.mode !== "import" || x.nt.checked);
+      if (shownNewTracks.length || p.newGoals.length) {
         bodyHtml += '<div class="diff-sec"><div class="diff-sec-h">2. 新建方向与目标</div>';
-        p.newTracks.forEach((nt, i) => {
+        shownNewTracks.forEach(({ nt, i }) => {
           bodyHtml += '<label class="diff-item"><input type="checkbox" data-new-tr="' + i + '" ' + (nt.checked ? "checked" : "") + '>' +
             '<div><span class="dot" style="display:inline-block;margin-right:6px;background:' + esc(nt.color) + '"></span>' +
             '<b>[新建方向 ' + esc(nt.id) + '] ' + esc(nt.name) + '</b>' +
+            (nt._autoNamed ? '<span style="font-size:11px;color:var(--faint)"> · AI 未给名称，系统按内容暂命名</span>' : '') +
             (nt.subtitle ? '<div class="diff-task-meta">' + esc(nt.subtitle) + '</div>' : '') + '</div></label>';
         });
         p.newGoals.forEach((ng, i) => {
@@ -2874,7 +3349,7 @@ async function openAiModal() {
       }
     } else if (ctx.step === 3) {
       footHtml += '<button class="btn ghost" id="btnAiBack2">← 返回修改</button>' +
-        '<button class="btn primary" id="btnAiApply">确认并应用到看板</button>';
+        '<button class="btn primary" id="btnAiApply"' + (applyBlocked ? ' disabled style="opacity:.45;cursor:not-allowed" title="请先处理上方标红的问题"' : '') + '>确认并应用到看板</button>';
     }
 
     const dlg = openModal(
@@ -2930,10 +3405,19 @@ async function openAiModal() {
           $("#aiNewTrackWrap").style.display = $("#aiTrackChoice").value === "__NEW__" ? "block" : "none";
         };
       }
+      if ($("#aiImportTrack")) {
+        $("#aiImportTrack").onchange = () => {
+          if ($("#aiImportJson")) ctx.jsonInput = $("#aiImportJson").value;
+          ctx.importTrack = $("#aiImportTrack").value;
+          ctx.errorMsg = "";
+          renderAiModal();
+        };
+      }
       function syncStep1Inputs() {
         if ($("#aiGoalTitle")) ctx.goalTitle = $("#aiGoalTitle").value.trim();
         if ($("#aiGoalDesc")) ctx.goalDesc = $("#aiGoalDesc").value.trim();
         if ($("#aiTrackChoice")) ctx.trackChoice = $("#aiTrackChoice").value;
+        if ($("#aiImportTrack")) ctx.importTrack = $("#aiImportTrack").value;
         if ($("#aiNewTrackName")) ctx.newTrackName = $("#aiNewTrackName").value.trim();
         if ($("#aiTargetDate")) ctx.targetDate = $("#aiTargetDate").value;
         if ($("#aiInstruction")) ctx.instruction = $("#aiInstruction").value.trim();
@@ -2970,7 +3454,12 @@ async function openAiModal() {
         $("#btnAiParseImport").onclick = () => {
           ctx.jsonInput = $("#aiImportJson").value;
           try {
-            ctx.proposal = parseAiProposal(ctx.jsonInput);
+            const p = parseAiProposal(ctx.jsonInput);
+            prepareImportProposal(p, ctx);
+            if (!p.newGoals.some(x => x.checked) && !p.newTasks.some(x => x.checked)) {
+              throw new Error("没有检测到可导入的目标或任务（场景 C 只导入新增内容，不执行归档）。");
+            }
+            ctx.proposal = p;
             ctx.errorMsg = "";
             ctx.step = 3;
             renderAiModal();
@@ -3061,6 +3550,9 @@ async function openAiModal() {
       $$("[data-new-tk]", dlg).forEach(cb => cb.onchange = () => { p.newTasks[Number(cb.dataset.newTk)].checked = cb.checked; renderAiModal(); });
       $$("[data-tk-date]", dlg).forEach(inp => inp.onchange = () => { p.newTasks[Number(inp.dataset.tkDate)].dueDate = inp.value || null; renderAiModal(); });
       $$("[data-tk-del]", dlg).forEach(btn => btn.onclick = () => { p.newTasks.splice(Number(btn.dataset.tkDel), 1); renderAiModal(); });
+      $$("[data-fix-merge]", dlg).forEach(btn => btn.onclick = () => { mergeImportTrack(p, ctx, btn.dataset.fixMerge); renderAiModal(); });
+      $$("[data-fix-keep]", dlg).forEach(btn => btn.onclick = () => { keepImportTrack(p, btn.dataset.fixKeep); renderAiModal(); });
+      $$("[data-fix-goal-clear]", dlg).forEach(btn => btn.onclick = () => { clearIssueGoalRefs(p, btn.dataset.fixGoalClear); renderAiModal(); });
 
       $("#btnAiBack2").onclick = () => {
         ctx.step = ctx.mode === "import" ? 1 : 2;
@@ -3068,6 +3560,13 @@ async function openAiModal() {
         renderAiModal();
       };
       $("#btnAiApply").onclick = async () => {
+        if (ctx.mode === "import") {
+          const iss = collectImportIssues(p, ctx);
+          if (iss.tracks.length || iss.goals.length) { alert("还有方向或目标没对齐，请先处理上方标红的问题再应用。"); return; }
+        } else if (collectGenericIssues(p).length) {
+          alert("还有方向或目标引用不合法，请返回上一步重新生成，或取消勾选相关条目后再应用。");
+          return;
+        }
         const btn = $("#btnAiApply");
         btn.disabled = true;
         btn.textContent = "应用中...";
@@ -3113,9 +3612,9 @@ document.addEventListener("click", e => {
     const rt = e.target.closest("[data-review-tab]");
     if (rt) { reviewTab = rt.dataset.reviewTab; render(); return; }
   }
-  if (e.target.id === "btnAdd") { openAddDlg(null); return; }
+  if (e.target.id === "btnAdd") { openAddDlg(); return; }
   if (e.target.id === "btnAddTrack") { openAddTrackDlg(); return; }
-  if (e.target.id === "btnAddGoal") { openGoalDlg(null); return; }
+  if (e.target.id === "btnAddGoal") { openGoalDlg(null, selectableTrackId()); return; }
   if (e.target.id === "btnToggleArch") { showArchivedTracks = !showArchivedTracks; render(); return; }
   if (e.target.id === "btnAddJob") {
     const id = nextSeqId("J");
@@ -3200,9 +3699,6 @@ document.addEventListener("click", e => {
   }
   if (e.target.closest(".t-detail")) return;
 
-  const gChip = e.target.closest("[data-goal-filter]");
-  if (gChip) { filterGoalId = gChip.dataset.goalFilter; render(); return; }
-
   const gEdit = e.target.closest("[data-edit-goal]");
   if (gEdit) { openGoalDlg(gEdit.dataset.editGoal); return; }
 
@@ -3212,14 +3708,34 @@ document.addEventListener("click", e => {
   const trArch = e.target.closest("[data-archive-track]");
   if (trArch) { openArchiveDlg("track", trArch.dataset.archiveTrack); return; }
 
-  const fold = e.target.closest("[data-fold]");
-  if (fold) {
-    const set = foldedSet();
-    const tid = fold.dataset.fold;
-    if (set.has(tid)) set.delete(tid); else set.add(tid);
-    saveFolded(set); render(); return;
+  const gSel = e.target.closest("[data-select-goal]");
+  if (gSel) {
+    const id = gSel.dataset.selectGoal;
+    if (id !== selectedGoalId || view !== "lines") {
+      setSelectedGoal(id);
+      view = "lines";
+      const mn = $("main");
+      if (mn) mn.scrollTop = 0;
+      render();
+    }
+    return;
   }
-  if (e.target.id === "btnUnfold") { saveFolded(new Set()); render(); return; }
+
+  const trTog = e.target.closest("[data-tr-toggle]");
+  if (trTog) {
+    const tid = trTog.dataset.trToggle;
+    if (treeExpanded.has(tid)) treeExpanded.delete(tid); else treeExpanded.add(tid);
+    const block = trTog.closest(".tr-block");
+    if (block) block.classList.toggle("open", treeExpanded.has(tid));
+    trTog.setAttribute("aria-expanded", treeExpanded.has(tid) ? "true" : "false");
+    return;
+  }
+
+  const gFil = e.target.closest("[data-gfilter]");
+  if (gFil) { gbFilter = gFil.dataset.gfilter; render(); return; }
+
+  const gViewBtn = e.target.closest("[data-gview]");
+  if (gViewBtn) { gbView = gViewBtn.dataset.gview; render(); return; }
 
   const cyc = e.target.closest("[data-cycle]");
   if (cyc) {
@@ -3260,8 +3776,8 @@ document.addEventListener("click", e => {
   const row = e.target.closest(".task-row");
   if (row) { openTaskDlg(row.dataset.id); return; }
 
-  const card = e.target.closest(".card");
-  if (card && !card.dataset.dragged) { openTaskDlg(card.dataset.id); return; }
+  const tcard = e.target.closest(".tcard");
+  if (tcard) { openTaskDlg(tcard.dataset.id); return; }
 });
 
 document.addEventListener("contextmenu", e => {
@@ -3302,63 +3818,6 @@ document.addEventListener("change", e => {
   }
 });
 
-/* 拖拽 */
-let dragId = null;
-document.addEventListener("dragstart", e => {
-  const card = e.target.closest(".card");
-  if (!card) return;
-  const col = card.closest(".line-col");
-  if (col && col.classList.contains("archived")) { e.preventDefault(); return; }
-  dragId = card.dataset.id;
-  card.classList.add("dragging");
-  e.dataTransfer.effectAllowed = "move";
-  e.dataTransfer.setData("text/plain", dragId);
-});
-document.addEventListener("dragend", e => {
-  const card = e.target.closest(".card");
-  if (card) { card.classList.remove("dragging"); card.dataset.dragged = "1"; setTimeout(() => delete card.dataset.dragged, 100); }
-  dragId = null;
-  $$(".card.drop-target").forEach(x => x.classList.remove("drop-target"));
-});
-document.addEventListener("dragover", e => {
-  const cards = e.target.closest(".cards");
-  if (!cards || !dragId) return;
-  const col = cards.closest(".line-col");
-  if (col && col.classList.contains("archived")) return;
-  e.preventDefault();
-  e.dataTransfer.dropEffect = "move";
-  $$(".card.drop-target").forEach(x => x.classList.remove("drop-target"));
-  const over = e.target.closest(".card");
-  if (over && over.dataset.id !== dragId) over.classList.add("drop-target");
-});
-document.addEventListener("drop", e => {
-  const cards = e.target.closest(".cards");
-  if (!cards || !dragId) return;
-  const col = cards.closest(".line-col");
-  if (col && col.classList.contains("archived")) return;
-  e.preventDefault();
-  const targetTrack = cards.dataset.track;
-  const over = e.target.closest(".card");
-  const t = state.tasks.find(x => x.id === dragId);
-  if (!t) return;
-
-  if (t.trackId !== targetTrack) {
-    logHistory(t, "trackId", t.trackId, targetTrack);
-    t.trackId = targetTrack;
-    t.order = nextOrder(targetTrack);
-  }
-  const siblings = $$(".card", cards).map(x => x.dataset.id).filter(x => x !== dragId);
-  let idx = siblings.length;
-  if (over && over.dataset.id !== dragId) {
-    idx = siblings.indexOf(over.dataset.id);
-    if (idx < 0) idx = siblings.length;
-  }
-  siblings.splice(idx, 0, dragId);
-  reorderTrack(targetTrack, siblings);
-  dragId = null;
-  render();
-});
-
 /* =========================================================
    初始化
    ========================================================= */
@@ -3393,14 +3852,21 @@ async function init() {
 }
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { const d = $("#dlg"); if (d.open) d.close(); }
+  if (e.key === "Escape") { const d = $("#dlg"); if (d.open) d.close(); return; }
+  if ((e.key === "Enter" || e.key === " ") && e.target && e.target.closest) {
+    if (e.target.closest("button")) return;
+    const tr = e.target.closest(".tr-row[data-tr-toggle]");
+    if (tr) { e.preventDefault(); tr.click(); }
+  }
 });
 
 window.__board = {
+  version: APP_VERSION,
   get state() { return state; },
   load(s) { state = s; setConn(false, "预览模式"); render(); },
   view(v) { view = v; render(); },
   render: () => render(),
+  selectGoal(id) { setSelectedGoal(id); render(); },
   parseAiProposal,
   applyAiProposal,
   archiveTrackData,
